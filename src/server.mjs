@@ -42,9 +42,9 @@ const server = createServer(async (req, res) => {
   const expected = `127.0.0.1:${port}`;
   if (req.headers.host !== expected && req.headers.host !== `localhost:${port}`)
     return json(res, 403, { error: 'Local host required' });
-  const path = new URL(req.url, `http://${expected}`).pathname;
   try {
-    if (req.method === 'GET' && assets[path]) {
+    const path = new URL(req.url, `http://${expected}`).pathname;
+    if (req.method === 'GET' && Object.hasOwn(assets, path)) {
       const [file, type] = assets[path];
       res.writeHead(200, { 'Content-Type': type });
       return res.end(

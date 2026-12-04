@@ -22,7 +22,7 @@ pages=[
 report=root/'results/benchmark.json'
 if report.exists():
  data=json.loads(report.read_text());a,b=data['summaries']
- pages.insert(6,('Measured results','A reproducible comparison',f"{data['mode']}\nBaseline: {a['correct']}/{a['tasks']} source-correct; {a['reused']} memories reused.\nShared: {b['correct']}/{b['tasks']} source-correct; {b['reused']} memories reused.\nInput payload proxy: {a['inputTokenEstimate']:,} vs {b['inputTokenEstimate']:,} estimated tokens.\nMean task latency: 10.18 s baseline / 15.24 s shared (slower).\nPaid model calls: zero. Raw rows and limitations accompany the source."))
+ pages.insert(6,('Measured results','A reproducible comparison',f"{data['mode']}\nBaseline: {a['correct']}/{a['tasks']} source-correct; {a['reused']} memories reused.\nShared: {b['correct']}/{b['tasks']} source-correct; {b['reused']} memories reused.\nInput payload proxy: {a['inputTokenEstimate']:,} vs {b['inputTokenEstimate']:,} estimated tokens.\nMean task latency: {a['latencyMs']/a['tasks']/1000:.2f} s baseline / {b['latencyMs']/b['tasks']/1000:.2f} s shared.\nPaid model calls: zero. Raw rows and limitations accompany the source."))
 for i,(label,title,body) in enumerate(pages):
  c.setFillColor(HexColor('#101510'));c.rect(0,0,960,540,fill=1,stroke=0)
  c.setFillColor(HexColor('#c6e6a7'));c.setFont('Helvetica',12);c.drawString(58,481,label.upper())

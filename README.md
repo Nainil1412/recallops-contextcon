@@ -56,9 +56,11 @@ The free prototype keeps source documents locally for deterministic resolution a
 
 ## Evidence gate
 
-Retrieval text cannot approve itself. A reusable learning must match a locally approved ID and digest, belong to the ticket's tenant, match its product version, remain unexpired and have approved status. The reviewer additionally requires every proposed step to match the current authoritative source. Revocation prevents reuse immediately. Unknown issues escalate.
+Retrieval text cannot approve itself. A reusable learning must match a locally approved ID and a recomputed digest, belong to the ticket's tenant and product, match its product version, remain unexpired and have approved status. Approval rechecks the source, expiry and candidate revision after remote writes. The final local commit rechecks reused evidence so an in-flight operation cannot override revocation. The reviewer additionally requires every proposed step to match the current authoritative source. Unknown, ambiguous and unsupported-product issues escalate.
 
 Local mode is bound to 127.0.0.1 and has host, origin and request-token checks. It has no user authentication, secure team approval identity, database-backed multiuser authorization, or hardened public deployment. Tenant matching is an application check inside one synthetic datapack, not a substitute for production datapack separation.
+
+The JSON store supports a single server process. Do not run multiple servers on different ports against the same `.data` directory. See [the logic audit](docs/LOGIC-AUDIT.md) for reproduced defects, fixes and verification boundaries.
 
 ## Files
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:42:39.415Z",
+  "generatedAt": "2026-12-04T14:09:30.092Z",
   "mode": "Meko retrieval with deterministic agents",
   "concurrency": 6,
   "claim": "No paid LLM calls. Token estimates are UTF-8 bytes/4 proxies, not provider usage. Synthetic reviewer used for benchmark approvals.",
@@ -11,51 +11,29 @@
       "correct": 30,
       "reused": 0,
       "inputTokenEstimate": 25348,
-      "latencyMs": 305325.64999999997,
+      "latencyMs": 323250.9,
       "paidLLMCalls": 0
     },
     {
       "arm": "shared",
       "tasks": 30,
       "correct": 30,
-      "reused": 20,
-      "inputTokenEstimate": 20211,
-      "latencyMs": 457318.3499999999,
+      "reused": 22,
+      "inputTokenEstimate": 19831,
+      "latencyMs": 483029.78,
       "paidLLMCalls": 0
     }
   ],
   "rows": [
     {
-      "ticket": "T-1004",
+      "ticket": "T-1001",
       "shared": false,
       "status": "resolved",
       "correct": true,
       "reused": false,
-      "inputEstimate": 822,
-      "outputEstimate": 68,
-      "latencyMs": 9201.46,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1005",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 848,
-      "outputEstimate": 76,
-      "latencyMs": 9205.48,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1003",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 844,
-      "outputEstimate": 74,
-      "latencyMs": 9774.43,
+      "inputEstimate": 847,
+      "outputEstimate": 71,
+      "latencyMs": 10605.81,
       "steps": 5
     },
     {
@@ -66,18 +44,40 @@
       "reused": false,
       "inputEstimate": 837,
       "outputEstimate": 73,
-      "latencyMs": 9838.18,
+      "latencyMs": 10781.64,
       "steps": 5
     },
     {
-      "ticket": "T-1001",
+      "ticket": "T-1004",
       "shared": false,
       "status": "resolved",
       "correct": true,
       "reused": false,
-      "inputEstimate": 847,
-      "outputEstimate": 71,
-      "latencyMs": 10011.72,
+      "inputEstimate": 822,
+      "outputEstimate": 68,
+      "latencyMs": 10921.92,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1005",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 848,
+      "outputEstimate": 76,
+      "latencyMs": 11053.56,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1003",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 844,
+      "outputEstimate": 74,
+      "latencyMs": 11257.58,
       "steps": 5
     },
     {
@@ -88,7 +88,18 @@
       "reused": false,
       "inputEstimate": 853,
       "outputEstimate": 79,
-      "latencyMs": 11054.22,
+      "latencyMs": 11620.35,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1009",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 842,
+      "outputEstimate": 74,
+      "latencyMs": 9921.73,
       "steps": 5
     },
     {
@@ -99,51 +110,7 @@
       "reused": false,
       "inputEstimate": 843,
       "outputEstimate": 73,
-      "latencyMs": 9426.53,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1012",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 856,
-      "outputEstimate": 79,
-      "latencyMs": 9464.48,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1010",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 828,
-      "outputEstimate": 68,
-      "latencyMs": 9557.53,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1009",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 842,
-      "outputEstimate": 74,
-      "latencyMs": 9601.53,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1011",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 857,
-      "outputEstimate": 76,
-      "latencyMs": 10043.23,
+      "latencyMs": 10063.56,
       "steps": 5
     },
     {
@@ -154,18 +121,40 @@
       "reused": false,
       "inputEstimate": 848,
       "outputEstimate": 71,
-      "latencyMs": 12076.54,
+      "latencyMs": 10154.95,
       "steps": 5
     },
     {
-      "ticket": "T-1016",
+      "ticket": "T-1011",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 857,
+      "outputEstimate": 76,
+      "latencyMs": 10185.6,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1012",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 856,
+      "outputEstimate": 79,
+      "latencyMs": 10476.28,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1010",
       "shared": false,
       "status": "resolved",
       "correct": true,
       "reused": false,
       "inputEstimate": 828,
       "outputEstimate": 68,
-      "latencyMs": 9364.27,
+      "latencyMs": 10761.82,
       "steps": 5
     },
     {
@@ -176,29 +165,7 @@
       "reused": false,
       "inputEstimate": 844,
       "outputEstimate": 71,
-      "latencyMs": 9397.29,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1014",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 842,
-      "outputEstimate": 73,
-      "latencyMs": 9629.34,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1018",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 858,
-      "outputEstimate": 79,
-      "latencyMs": 9813.21,
+      "latencyMs": 10049.61,
       "steps": 5
     },
     {
@@ -209,7 +176,18 @@
       "reused": false,
       "inputEstimate": 854,
       "outputEstimate": 76,
-      "latencyMs": 10269.25,
+      "latencyMs": 10139.14,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1014",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 842,
+      "outputEstimate": 73,
+      "latencyMs": 10150.22,
       "steps": 5
     },
     {
@@ -220,29 +198,40 @@
       "reused": false,
       "inputEstimate": 853,
       "outputEstimate": 74,
-      "latencyMs": 11595.6,
+      "latencyMs": 10616.41,
       "steps": 5
     },
     {
-      "ticket": "T-1022",
+      "ticket": "T-1016",
       "shared": false,
       "status": "resolved",
       "correct": true,
       "reused": false,
-      "inputEstimate": 826,
+      "inputEstimate": 828,
       "outputEstimate": 68,
-      "latencyMs": 9443.75,
+      "latencyMs": 11534.85,
       "steps": 5
     },
     {
-      "ticket": "T-1020",
+      "ticket": "T-1018",
       "shared": false,
       "status": "resolved",
       "correct": true,
       "reused": false,
-      "inputEstimate": 846,
-      "outputEstimate": 73,
-      "latencyMs": 10148.67,
+      "inputEstimate": 858,
+      "outputEstimate": 79,
+      "latencyMs": 11916.15,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1024",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 858,
+      "outputEstimate": 79,
+      "latencyMs": 9874.83,
       "steps": 5
     },
     {
@@ -253,29 +242,7 @@
       "reused": false,
       "inputEstimate": 838,
       "outputEstimate": 74,
-      "latencyMs": 10829.73,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1024",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 858,
-      "outputEstimate": 79,
-      "latencyMs": 11054.18,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1019",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 842,
-      "outputEstimate": 71,
-      "latencyMs": 11103.68,
+      "latencyMs": 10089.17,
       "steps": 5
     },
     {
@@ -286,29 +253,40 @@
       "reused": false,
       "inputEstimate": 851,
       "outputEstimate": 76,
-      "latencyMs": 11144.06,
+      "latencyMs": 10106.66,
       "steps": 5
     },
     {
-      "ticket": "T-1025",
-      "shared": false,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 840,
-      "outputEstimate": 71,
-      "latencyMs": 9633.59,
-      "steps": 5
-    },
-    {
-      "ticket": "T-1026",
+      "ticket": "T-1019",
       "shared": false,
       "status": "resolved",
       "correct": true,
       "reused": false,
       "inputEstimate": 842,
+      "outputEstimate": 71,
+      "latencyMs": 10467,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1022",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 826,
+      "outputEstimate": 68,
+      "latencyMs": 10633.76,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1020",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 846,
       "outputEstimate": 73,
-      "latencyMs": 9672.53,
+      "latencyMs": 11023.71,
       "steps": 5
     },
     {
@@ -319,18 +297,18 @@
       "reused": false,
       "inputEstimate": 851,
       "outputEstimate": 74,
-      "latencyMs": 10226.23,
+      "latencyMs": 10743.2,
       "steps": 5
     },
     {
-      "ticket": "T-1028",
+      "ticket": "T-1029",
       "shared": false,
       "status": "resolved",
       "correct": true,
       "reused": false,
-      "inputEstimate": 835,
-      "outputEstimate": 68,
-      "latencyMs": 10543.05,
+      "inputEstimate": 858,
+      "outputEstimate": 76,
+      "latencyMs": 11220.09,
       "steps": 5
     },
     {
@@ -341,19 +319,52 @@
       "reused": false,
       "inputEstimate": 857,
       "outputEstimate": 79,
-      "latencyMs": 10805.28,
+      "latencyMs": 11329.55,
       "steps": 5
     },
     {
-      "ticket": "T-1029",
+      "ticket": "T-1025",
       "shared": false,
       "status": "resolved",
       "correct": true,
       "reused": false,
-      "inputEstimate": 858,
-      "outputEstimate": 76,
-      "latencyMs": 11396.61,
+      "inputEstimate": 840,
+      "outputEstimate": 71,
+      "latencyMs": 11720.61,
       "steps": 5
+    },
+    {
+      "ticket": "T-1026",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 842,
+      "outputEstimate": 73,
+      "latencyMs": 11753.15,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1028",
+      "shared": false,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 835,
+      "outputEstimate": 68,
+      "latencyMs": 12077.99,
+      "steps": 5
+    },
+    {
+      "ticket": "T-1006",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 853,
+      "outputEstimate": 79,
+      "latencyMs": 16250.67,
+      "steps": 6
     },
     {
       "ticket": "T-1001",
@@ -363,7 +374,7 @@
       "reused": false,
       "inputEstimate": 847,
       "outputEstimate": 71,
-      "latencyMs": 15007.98,
+      "latencyMs": 16434.92,
       "steps": 6
     },
     {
@@ -374,40 +385,7 @@
       "reused": false,
       "inputEstimate": 837,
       "outputEstimate": 73,
-      "latencyMs": 14999.56,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1003",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 844,
-      "outputEstimate": 74,
-      "latencyMs": 15628.94,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1006",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 853,
-      "outputEstimate": 79,
-      "latencyMs": 15692.02,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1004",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 822,
-      "outputEstimate": 68,
-      "latencyMs": 15575.54,
+      "latencyMs": 17031.24,
       "steps": 6
     },
     {
@@ -418,7 +396,40 @@
       "reused": false,
       "inputEstimate": 848,
       "outputEstimate": 76,
-      "latencyMs": 16782.98,
+      "latencyMs": 15924.01,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1004",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 822,
+      "outputEstimate": 68,
+      "latencyMs": 15424.13,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1003",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": false,
+      "inputEstimate": 844,
+      "outputEstimate": 74,
+      "latencyMs": 18845.95,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1012",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 611,
+      "outputEstimate": 79,
+      "latencyMs": 15560.09,
       "steps": 6
     },
     {
@@ -427,9 +438,9 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 586,
+      "inputEstimate": 592,
       "outputEstimate": 73,
-      "latencyMs": 13300.33,
+      "latencyMs": 15574.81,
       "steps": 6
     },
     {
@@ -438,31 +449,20 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 566,
+      "inputEstimate": 572,
       "outputEstimate": 68,
-      "latencyMs": 14153.7,
+      "latencyMs": 16879.11,
       "steps": 6
     },
     {
-      "ticket": "T-1011",
+      "ticket": "T-1007",
       "shared": true,
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 603,
-      "outputEstimate": 76,
-      "latencyMs": 15191.13,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1012",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 856,
-      "outputEstimate": 79,
-      "latencyMs": 17379.67,
+      "inputEstimate": 595,
+      "outputEstimate": 71,
+      "latencyMs": 17531.95,
       "steps": 6
     },
     {
@@ -473,40 +473,18 @@
       "reused": false,
       "inputEstimate": 842,
       "outputEstimate": 74,
-      "latencyMs": 19194.02,
+      "latencyMs": 20991.44,
       "steps": 6
     },
     {
-      "ticket": "T-1007",
+      "ticket": "T-1011",
       "shared": true,
       "status": "resolved",
       "correct": true,
       "reused": false,
-      "inputEstimate": 848,
-      "outputEstimate": 71,
-      "latencyMs": 19428.15,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1016",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": true,
-      "inputEstimate": 566,
-      "outputEstimate": 68,
-      "latencyMs": 14163.31,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1013",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": true,
-      "inputEstimate": 585,
-      "outputEstimate": 71,
-      "latencyMs": 14544.99,
+      "inputEstimate": 857,
+      "outputEstimate": 76,
+      "latencyMs": 21242.36,
       "steps": 6
     },
     {
@@ -515,9 +493,9 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 585,
+      "inputEstimate": 591,
       "outputEstimate": 73,
-      "latencyMs": 14853.74,
+      "latencyMs": 14138.41,
       "steps": 6
     },
     {
@@ -526,9 +504,20 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 606,
+      "inputEstimate": 612,
       "outputEstimate": 79,
-      "latencyMs": 15115.16,
+      "latencyMs": 14996.33,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1015",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 603,
+      "outputEstimate": 74,
+      "latencyMs": 15359.25,
       "steps": 6
     },
     {
@@ -537,31 +526,31 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 600,
+      "inputEstimate": 606,
       "outputEstimate": 76,
-      "latencyMs": 15649.79,
+      "latencyMs": 15384.95,
       "steps": 6
     },
     {
-      "ticket": "T-1015",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": false,
-      "inputEstimate": 853,
-      "outputEstimate": 74,
-      "latencyMs": 17162.96,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1021",
+      "ticket": "T-1016",
       "shared": true,
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 582,
-      "outputEstimate": 74,
-      "latencyMs": 13691.17,
+      "inputEstimate": 572,
+      "outputEstimate": 68,
+      "latencyMs": 15479.22,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1013",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 591,
+      "outputEstimate": 71,
+      "latencyMs": 15867.89,
       "steps": 6
     },
     {
@@ -570,31 +559,9 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 589,
+      "inputEstimate": 595,
       "outputEstimate": 73,
-      "latencyMs": 14117.92,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1024",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": true,
-      "inputEstimate": 606,
-      "outputEstimate": 79,
-      "latencyMs": 14353.83,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1022",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": true,
-      "inputEstimate": 564,
-      "outputEstimate": 68,
-      "latencyMs": 14802.78,
+      "latencyMs": 14092.28,
       "steps": 6
     },
     {
@@ -603,9 +570,20 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 597,
+      "inputEstimate": 603,
       "outputEstimate": 76,
-      "latencyMs": 14965.46,
+      "latencyMs": 14575.41,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1021",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 588,
+      "outputEstimate": 74,
+      "latencyMs": 15009.37,
       "steps": 6
     },
     {
@@ -614,64 +592,31 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 583,
+      "inputEstimate": 589,
       "outputEstimate": 71,
-      "latencyMs": 16678.82,
+      "latencyMs": 15464.42,
       "steps": 6
     },
     {
-      "ticket": "T-1028",
+      "ticket": "T-1024",
       "shared": true,
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 573,
+      "inputEstimate": 612,
+      "outputEstimate": 79,
+      "latencyMs": 15502.34,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1022",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 570,
       "outputEstimate": 68,
-      "latencyMs": 13499.01,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1027",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": true,
-      "inputEstimate": 595,
-      "outputEstimate": 74,
-      "latencyMs": 13711.48,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1026",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": true,
-      "inputEstimate": 584,
-      "outputEstimate": 73,
-      "latencyMs": 13900.35,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1029",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": true,
-      "inputEstimate": 604,
-      "outputEstimate": 76,
-      "latencyMs": 14391.66,
-      "steps": 6
-    },
-    {
-      "ticket": "T-1025",
-      "shared": true,
-      "status": "resolved",
-      "correct": true,
-      "reused": true,
-      "inputEstimate": 581,
-      "outputEstimate": 71,
-      "latencyMs": 14594.6,
+      "latencyMs": 15777.61,
       "steps": 6
     },
     {
@@ -680,9 +625,64 @@
       "status": "resolved",
       "correct": true,
       "reused": true,
-      "inputEstimate": 606,
+      "inputEstimate": 612,
       "outputEstimate": 79,
-      "latencyMs": 14787.3,
+      "latencyMs": 13967.27,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1027",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 601,
+      "outputEstimate": 74,
+      "latencyMs": 14485.79,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1025",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 587,
+      "outputEstimate": 71,
+      "latencyMs": 15304.23,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1029",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 610,
+      "outputEstimate": 76,
+      "latencyMs": 16312.34,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1026",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 590,
+      "outputEstimate": 73,
+      "latencyMs": 16637.97,
+      "steps": 6
+    },
+    {
+      "ticket": "T-1028",
+      "shared": true,
+      "status": "resolved",
+      "correct": true,
+      "reused": true,
+      "inputEstimate": 579,
+      "outputEstimate": 68,
+      "latencyMs": 16984.02,
       "steps": 6
     }
   ]

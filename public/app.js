@@ -130,16 +130,22 @@ function renderDecision() {
     node('h3', r.ticket.text, 'trace-title'),
     node(
       'span',
-      `${r.ticket.id} · ${r.status.toUpperCase()} · ${r.reused ? 'REUSED VERIFIED FIX' : 'FIRST-PASS RESOLUTION'}`,
+      `${r.ticket.id} · ${r.status.toUpperCase()} · ${r.status !== 'resolved' ? 'HUMAN REVIEW REQUIRED' : r.reused ? 'REUSED VERIFIED FIX' : 'FIRST-PASS RESOLUTION'}`,
       'pill',
     ),
   );
   const resolution = node('div', undefined, 'resolution');
   resolution.append(
-    node('h3', `Source: ${r.proposal.source || 'No verified source'}`),
+    node(
+      'h3',
+      r.status === 'resolved'
+        ? `Source: ${r.proposal.source || 'No verified source'}`
+        : 'No approved resolution — human review required',
+    ),
   );
   const list = node('ol');
-  for (const s of r.proposal.steps) list.append(node('li', s));
+  if (r.status === 'resolved')
+    for (const s of r.proposal.steps) list.append(node('li', s));
   resolution.append(list);
   root.append(resolution);
   root.append(
@@ -155,10 +161,10 @@ function renderDecision() {
     const d = t.detail;
     let text =
       t.action === 'Validate evidence'
-        ? `${d.eligible.length} eligible · ${d.rejected.length} rejected`
+        ? `${d.eligible.length} eligible · ${new Set([...d.rejected, ...(d.registryRejections || [])].map((item) => item.id)).size} rejected`
         : t.action === 'Decision'
           ? JSON.stringify(d.output)
-          : t.action === 'Enforce source contract'
+          : d.reason
             ? d.reason
             : `Retrieved from ${d.backend}`;
     details.append(node('p', text), node('pre', JSON.stringify(d, null, 2)));

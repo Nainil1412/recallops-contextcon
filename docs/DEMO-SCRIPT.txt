@@ -12,6 +12,6 @@ Next, resolve another signature or payment callback ticket. When Meko retrieves 
 
 Now revoke the memory and resolve another related ticket. Even if Meko still retrieves the record, the local approval registry rejects it. Shared memory needs a way to forget unsafe advice, too.
 
-The repository includes thirty synthetic tickets, six source runbooks, safety tests, a paired benchmark and sanitized traces. Both benchmark arms matched the source on thirty tickets. Twenty shared runs reused a fix. Input context was about twenty percent smaller by a byte-based estimate, but retrieval added latency. No production accuracy or monetary saving is claimed.
+The repository includes thirty synthetic tickets, six source runbooks, safety tests, a paired benchmark and sanitized traces. Both benchmark arms matched the source on thirty tickets. Twenty-two shared runs reused a fix. Input context was about twenty-two percent smaller by a byte-based estimate, but retrieval added latency. No production accuracy or monetary saving is claimed.
 
 RecallOps demonstrates the core idea of ContextCon: one resolution improves the next, with evidence and control over what agents remember.

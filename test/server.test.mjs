@@ -21,6 +21,25 @@ test('loopback server rejects cross-origin mutations and serves a usable offline
     ]);
     const root = await fetch('http://127.0.0.1:4398');
     assert.equal(root.status, 200);
+    assert.equal((await fetch('http://127.0.0.1:4398/toString')).status, 404);
+    const malformedStatus = await new Promise((resolve, reject) => {
+      const req = request(
+        {
+          hostname: '127.0.0.1',
+          port: 4398,
+          path: 'http://[',
+          headers: { Host: '127.0.0.1:4398' },
+        },
+        (res) => {
+          res.resume();
+          res.on('end', () => resolve(res.statusCode));
+        },
+      );
+      req.on('error', reject);
+      req.end();
+    });
+    assert.equal(malformedStatus, 400);
+    assert.equal((await fetch('http://127.0.0.1:4398/')).status, 200);
     assert.match(
       root.headers.get('content-security-policy'),
       /frame-ancestors 'none'/,

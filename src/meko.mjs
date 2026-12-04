@@ -141,6 +141,23 @@ export class Meko {
     }
     if (data?.error || data?.detail?.error)
       throw new Error(`Meko ${name} reported a source error`);
+    if (name === 'context_search' || name === 'memory_search') {
+      const failed = (value) =>
+        value &&
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        (value.error ||
+          ['error', 'failed', 'unavailable'].includes(value.status));
+      if (
+        failed(data) ||
+        Object.values(data?.results || {}).some(failed) ||
+        Object.values(data?.source_status || {}).some(
+          (value) =>
+            failed(value) || ['error', 'failed', 'unavailable'].includes(value),
+        )
+      )
+        throw new Error(`Meko ${name} reported a source error`);
+    }
     return data;
   }
 }
