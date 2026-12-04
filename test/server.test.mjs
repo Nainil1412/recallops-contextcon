@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { request } from 'node:http';
 test('loopback server rejects cross-origin mutations and serves a usable offline fixture', async () => {
   const child = spawn(process.execPath, ['src/server.mjs'], {
     cwd: new URL('../', import.meta.url),
@@ -47,6 +48,31 @@ test('loopback server rejects cross-origin mutations and serves a usable offline
       body: JSON.stringify({ ticketId: 'invented' }),
     });
     assert.equal(invalid.status, 400);
+    const unfinished = request(
+      'http://127.0.0.1:4398/api/solve',
+      {
+        method: 'POST',
+        headers: {
+          'X-RecallOps-Token': state.csrf,
+          'Content-Type': 'application/json',
+        },
+      },
+      (res) => res.resume(),
+    );
+    unfinished.on('error', () => {});
+    unfinished.write('{');
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    const overlapping = await fetch('http://127.0.0.1:4398/api/solve', {
+      method: 'POST',
+      headers: {
+        'X-RecallOps-Token': state.csrf,
+        'Content-Type': 'application/json',
+      },
+      body: '{}',
+    });
+    assert.equal(overlapping.status, 409);
+    unfinished.end('}');
+    await once(unfinished, 'close');
   } finally {
     if (child.exitCode === null) {
       const exited = once(child, 'exit');

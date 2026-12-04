@@ -68,15 +68,15 @@ const server = createServer(async (req, res) => {
     )
       return json(res, 403, { error: 'Invalid request origin' });
     if (busy) return json(res, 409, { error: 'Another operation is running' });
-    let text = '';
-    for await (const chunk of req) {
-      text += chunk;
-      if (Buffer.byteLength(text) > 16000)
-        return json(res, 413, { error: 'Request too large' });
-    }
-    const body = JSON.parse(text || '{}');
     busy = true;
     try {
+      let text = '';
+      for await (const chunk of req) {
+        text += chunk;
+        if (Buffer.byteLength(text) > 16000)
+          return json(res, 413, { error: 'Request too large' });
+      }
+      const body = JSON.parse(text || '{}');
       if (path === '/api/solve') {
         const ticket = tickets.find((t) => t.id === body.ticketId);
         if (!ticket)

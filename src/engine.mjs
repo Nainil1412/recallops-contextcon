@@ -64,6 +64,16 @@ export class Engine {
     this.meko = meko;
     this.model = model;
     this.now = now;
+    this.pendingCommit = Promise.resolve();
+  }
+  commit(transform) {
+    const operation = this.pendingCommit.then(async () => {
+      const next = transform(this.state);
+      await this.persist(next);
+      Object.assign(this.state, next);
+    });
+    this.pendingCommit = operation.catch(() => {});
+    return operation;
   }
   async solve(ticket, { shared = true } = {}) {
     const started = performance.now();
@@ -276,8 +286,9 @@ export class Engine {
       },
       createdAt: this.now().toISOString(),
     };
+    let candidate;
     if (approved && !memory && shared) {
-      const candidate = {
+      candidate = {
         id: randomUUID(),
         tenant: ticket.tenant,
         issue: triage.issue,
@@ -290,10 +301,12 @@ export class Engine {
         expiresAt: new Date(+this.now() + 30 * 86400000).toISOString(),
       };
       result.candidateId = candidate.id;
-      this.state.memories.push(candidate);
     }
-    this.state.runs.push(result);
-    await this.persist(this.state);
+    await this.commit((state) => ({
+      ...state,
+      memories: candidate ? [...state.memories, candidate] : state.memories,
+      runs: [...state.runs, result],
+    }));
     return result;
   }
   async approve(id, reviewer) {
@@ -327,15 +340,20 @@ export class Engine {
         metadata: { kind: 'verified-fix', tenant: next.tenant },
       });
     }
-    Object.assign(memory, next);
-    await this.persist(this.state);
-    return memory;
+    await this.commit((state) => ({
+      ...state,
+      memories: state.memories.map((m) => (m.id === id ? next : m)),
+    }));
+    return next;
   }
   async revoke(id) {
     const memory = this.state.memories.find((m) => m.id === id);
     if (!memory) throw new Error('Memory not found');
-    memory.status = 'revoked';
-    await this.persist(this.state);
-    return memory;
+    const next = { ...memory, status: 'revoked' };
+    await this.commit((state) => ({
+      ...state,
+      memories: state.memories.map((m) => (m.id === id ? next : m)),
+    }));
+    return next;
   }
 }

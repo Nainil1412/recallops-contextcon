@@ -52,9 +52,8 @@ export class Meko {
       try {
         while (true) {
           const { value, done } = await reader.read();
-          buffer += decoder
-            .decode(value, { stream: !done })
-            .replaceAll('\r\n', '\n');
+          buffer += decoder.decode(value, { stream: !done });
+          buffer = buffer.replaceAll('\r\n', '\n');
           let end;
           while ((end = buffer.indexOf('\n\n')) >= 0) {
             const frame = buffer.slice(0, end);

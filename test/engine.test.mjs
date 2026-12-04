@@ -2,6 +2,53 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Engine, gate, Model } from '../src/engine.mjs';
 import { tickets, adversarial, answers } from '../src/fixtures.mjs';
+test('failed persistence does not expose a successful resolution', async () => {
+  const state = { memories: [], runs: [] };
+  const engine = new Engine({
+    state,
+    persist: async () => {
+      throw new Error('Disk full');
+    },
+  });
+  await assert.rejects(engine.solve(tickets[0]), /Disk full/);
+  assert.equal(state.runs.length, 0);
+  assert.equal(state.memories.length, 0);
+});
+test('failed approval and revocation preserve the previously persisted authority', async () => {
+  const state = { memories: [], runs: [] };
+  const engine = new Engine({ state });
+  const first = await engine.solve(tickets[0]);
+  engine.persist = async () => {
+    throw new Error('Disk full');
+  };
+  await assert.rejects(engine.approve(first.candidateId, 'Test'), /Disk full/);
+  assert.equal(state.memories[0].status, 'pending');
+  engine.persist = async () => {};
+  await engine.approve(first.candidateId, 'Test');
+  engine.persist = async () => {
+    throw new Error('Disk full');
+  };
+  await assert.rejects(engine.revoke(first.candidateId), /Disk full/);
+  assert.equal(state.memories[0].status, 'approved');
+});
+test('overlapping resolutions retain every committed run and memory', async () => {
+  const state = { memories: [], runs: [] };
+  let active = 0;
+  let maximum = 0;
+  const engine = new Engine({
+    state,
+    persist: async () => {
+      active++;
+      maximum = Math.max(maximum, active);
+      await new Promise((resolve) => setTimeout(resolve, 2));
+      active--;
+    },
+  });
+  await Promise.all(tickets.slice(0, 6).map((ticket) => engine.solve(ticket)));
+  assert.equal(state.runs.length, 6);
+  assert.equal(state.memories.length, 6);
+  assert.equal(maximum, 1);
+});
 test('learning is unavailable before human approval, reused after it, and rejected after revocation', async () => {
   const state = { memories: [], runs: [] };
   const engine = new Engine({ state });

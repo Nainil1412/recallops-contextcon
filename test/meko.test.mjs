@@ -1,6 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Meko } from '../src/meko.mjs';
+test('SSE accepts CRLF delimiters split across transport chunks', async () => {
+  const fetcher = async (url, request) => {
+    const body = JSON.parse(request.body);
+    return new Response(
+      new ReadableStream({
+        start(controller) {
+          const frame = `data: ${JSON.stringify({ jsonrpc: '2.0', id: body.id, result: { ok: true } })}\r\n\r\n`;
+          for (const character of frame)
+            controller.enqueue(new TextEncoder().encode(character));
+          controller.close();
+        },
+      }),
+      { headers: { 'content-type': 'text/event-stream' } },
+    );
+  };
+  const meko = new Meko({ key: 'test', datapack: 'test', fetcher });
+  assert.deepEqual(await meko.request('tools/list', {}), { ok: true });
+});
 test('nested live Meko result envelope is decoded', async () => {
   const meko = new Meko({ key: 'test', datapack: 'test' });
   meko.request = async () => ({
