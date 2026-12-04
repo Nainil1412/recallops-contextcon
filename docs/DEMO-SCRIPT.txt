@@ -1,0 +1,17 @@
+RecallOps: solve it once, remember it together.
+
+Support teams repeatedly investigate problems that another agent already solved. RecallOps carries a verified fix between support runs using Meko.
+
+This is the working dashboard, connected to a dedicated Meko datapack. The demo uses synthetic StudioCloud tickets. It runs for free with three bounded deterministic agents. No paid language model API is called.
+
+First, resolve a webhook signature ticket. Triage identifies the issue. The specialist proposes steps from the current runbook. The reviewer checks every step against that source. The result includes the source and a readable decision trace.
+
+The learning starts pending. A reviewer must approve it before it becomes reusable. This demonstration uses a clearly labelled synthetic reviewer. The application writes the approved evidence envelope to Meko memory.
+
+Next, resolve another signature or payment callback ticket. When Meko retrieves the approved fix, the evidence gate checks its identifier, approval, tenant, product version and expiry. The next run reuses the learning instead of receiving every runbook.
+
+Now revoke the memory and resolve another related ticket. Even if Meko still retrieves the record, the local approval registry rejects it. Shared memory needs a way to forget unsafe advice, too.
+
+The repository includes thirty synthetic tickets, six source runbooks, safety tests, a paired benchmark and sanitized traces. Both benchmark arms matched the source on thirty tickets. Twenty shared runs reused a fix. Input context was about twenty percent smaller by a byte-based estimate, but retrieval added latency. No production accuracy or monetary saving is claimed.
+
+RecallOps demonstrates the core idea of ContextCon: one resolution improves the next, with evidence and control over what agents remember.

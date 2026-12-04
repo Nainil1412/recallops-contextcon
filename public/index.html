@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RecallOps · Collective support intelligence</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="/">◈ <span>recallops</span></a>
+      <div class="workspace">CONTEXTCON / 2027</div>
+      <nav>
+        <a href="#desk" class="active">◫ Resolution desk</a
+        ><a href="#memory">◇ Collective memory</a
+        ><a href="#evidence">⌁ Decision evidence</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="pulse"></span> Shared context, better decisions.
+        <p>Built with Meko</p>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <span>WORKSPACE <b>/</b> StudioCloud support</span
+        ><span id="mode" class="pill">Connecting…</span>
+      </header>
+      <section class="intro" id="desk">
+        <div>
+          <div class="eyebrow">THE COLLECTIVE ADVANTAGE</div>
+          <h1>Solve it once.<br /><em>Remember it together.</em></h1>
+          <p>
+            Every verified fix makes the next resolution better.<br />Three
+            agents. One memory. Evidence at every step.
+          </p>
+        </div>
+        <div class="orbit">
+          <div class="orbit-ring"></div>
+          <span class="node n1">TRIAGE</span
+          ><span class="node n2">SPECIALIST</span
+          ><span class="node n3">REVIEWER</span
+          ><strong>◈<small>MEKO CONTEXT</small></strong>
+        </div>
+      </section>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <section class="metrics">
+        <article>
+          <label>Tickets resolved</label><strong id="resolved">0</strong
+          ><span>Evidence-verified outcomes</span>
+        </article>
+        <article>
+          <label>Shared fixes reused</label><strong id="reused">0</strong
+          ><span>Learning carried between runs</span>
+        </article>
+        <article>
+          <label>Approved memories</label><strong id="approved">0</strong
+          ><span>Scoped, versioned, revocable</span>
+        </article>
+        <article>
+          <label>Paid model API calls</label><strong>0</strong
+          ><span>Free deterministic agent mode</span>
+        </article>
+      </section>
+      <section class="desk-grid">
+        <article class="panel">
+          <div class="panel-title">
+            <h2>Resolution queue</h2>
+            <span class="muted">30 synthetic tickets</span>
+          </div>
+          <p class="description">
+            Start with a new issue. Approve the learned fix, then try a related
+            ticket.
+          </p>
+          <label class="field-label" for="ticket">Select a support ticket</label
+          ><select id="ticket"></select
+          ><label class="toggle"
+            ><input type="checkbox" id="shared" checked /> Search collective
+            memory before solving</label
+          ><button id="solve" class="primary">
+            Resolve ticket <span>↗</span>
+          </button>
+          <div class="footnote">No customer data. No real account changes.</div>
+          <div class="panel-title recent-title">
+            <h3>Recent resolutions</h3>
+          </div>
+          <div id="runs" class="run-list">
+            <p class="empty">Your first resolution starts here.</p>
+          </div>
+        </article>
+        <article class="panel decision" id="evidence">
+          <div class="panel-title">
+            <h2>Decision evidence</h2>
+            <span class="pill">TRACE EXPLORER</span>
+          </div>
+          <div id="decision">
+            <div class="empty-large">
+              <span>⌁</span>
+              <h3>Every answer has a history.</h3>
+              <p>
+                Resolve a ticket to follow the evidence<br />from triage through
+                review.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="panel" id="memory">
+        <div class="panel-title">
+          <div>
+            <div class="eyebrow">HUMAN-GOVERNED LEARNING</div>
+            <h2>Collective memory</h2>
+          </div>
+          <span id="memory-count" class="pill">0 LEARNINGS</span>
+        </div>
+        <p class="description">
+          Only approved, current fixes can be reused. Revocation takes effect on
+          the next resolution.
+        </p>
+        <label class="field-label" for="reviewer"
+          >Reviewer name for approvals</label
+        ><input
+          id="reviewer"
+          placeholder="Enter your name"
+          autocomplete="name"
+        />
+        <div id="memories" class="memory-grid"></div>
+      </section>
+      <footer>
+        RecallOps · Never solve it twice.
+        <span>Source-linked decisions / Free-tier Meko / Synthetic data</span>
+      </footer>
+    </main>
+  </body>
+</html>

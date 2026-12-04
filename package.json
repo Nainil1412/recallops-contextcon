@@ -1,0 +1,15 @@
+{
+  "name": "recallops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "benchmark": "node --env-file-if-exists=.env src/benchmark.mjs",
+    "doctor": "node --env-file-if-exists=.env src/doctor.mjs"
+  }
+}

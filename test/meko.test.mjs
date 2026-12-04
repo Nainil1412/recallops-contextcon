@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Meko } from '../src/meko.mjs';
+test('nested live Meko result envelope is decoded', async () => {
+  const meko = new Meko({ key: 'test', datapack: 'test' });
+  meko.request = async () => ({
+    content: [
+      {
+        type: 'text',
+        text: JSON.stringify({
+          result: JSON.stringify({ conversation_id: 'abc' }),
+        }),
+      },
+    ],
+  });
+  assert.deepEqual(await meko.call('conversation_create', {}), {
+    conversation_id: 'abc',
+  });
+});
+test('tool errors are not valid retrieval evidence', async () => {
+  const meko = new Meko({ key: 'test', datapack: 'test' });
+  meko.request = async () => ({ isError: true });
+  await assert.rejects(meko.call('context_search', {}), /failed/);
+});
+test('streamable HTTP handles SSE frames without waiting for stream closure', async () => {
+  const fetcher = async (url, request) => {
+    const body = JSON.parse(request.body);
+    return new Response(
+      new ReadableStream({
+        start(controller) {
+          controller.enqueue(
+            new TextEncoder().encode(
+              `event: message\r\ndata: ${JSON.stringify({ jsonrpc: '2.0', id: body.id, result: { ok: true } })}\r\n\r\n`,
+            ),
+          );
+        },
+      }),
+      { headers: { 'content-type': 'text/event-stream' } },
+    );
+  };
+  const meko = new Meko({ key: 'test', datapack: 'test', fetcher });
+  assert.deepEqual(await meko.request('tools/list', {}), { ok: true });
+});
