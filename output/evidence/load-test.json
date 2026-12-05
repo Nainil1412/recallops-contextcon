@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-05T08:39:59.552Z",
+  "mode": "Local rules-mode HTTP/SQLite load test; no inference or Meko calls",
+  "requests": 100,
+  "concurrency": 10,
+  "completed": 100,
+  "failures": 0,
+  "persistedRuns": 100,
+  "elapsedMs": 128.831084,
+  "p95Ms": 16.15912499999999,
+  "throughputPerSecond": 776.2101885287249,
+  "claim": "Representative local transactional test only. This is not a cloud, LLM, global-scale or production capacity claim."
+}

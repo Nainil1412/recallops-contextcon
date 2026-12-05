@@ -24,8 +24,29 @@
     <main>
       <header>
         <span>WORKSPACE <b>/</b> StudioCloud support</span
-        ><span id="mode" class="pill">Connecting…</span>
+        ><span id="mode" class="pill">Connecting…</span><button id="logout" hidden>Sign out</button>
       </header>
+      <section id="login-panel" class="panel" hidden>
+        <h2>Sign in to your support workspace</h2>
+        <p class="description">
+          Operator accounts resolve tickets. Reviewer accounts approve or revoke
+          learnings. Sign in with the account supplied by your workspace administrator.
+        </p>
+        <form id="login-form">
+          <label class="field-label" for="username">Username</label
+          ><input id="username" autocomplete="username" required /><label
+            class="field-label"
+            for="password"
+            >Password</label
+          ><input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          /><button class="primary" type="submit">Sign in</button>
+        </form>
+        <p id="login-error" role="alert"></p>
+      </section>
       <section class="intro" id="desk">
         <div>
           <div class="eyebrow">THE COLLECTIVE ADVANTAGE</div>
@@ -59,7 +80,7 @@
         </article>
         <article>
           <label>Paid model API calls</label><strong>0</strong
-          ><span>Free deterministic agent mode</span>
+          ><span><span id="agent-kind">Free rules mode</span></span>
         </article>
       </section>
       <section class="desk-grid">
@@ -73,8 +94,16 @@
             ticket.
           </p>
           <label class="field-label" for="ticket">Select a support ticket</label
-          ><select id="ticket"></select
-          ><label class="toggle"
+          ><select id="ticket"></select>
+          <label class="field-label" for="custom-ticket"
+            >Or describe a new issue</label
+          ><textarea
+            id="custom-ticket"
+            rows="3"
+            maxlength="4000"
+            placeholder="Describe what failed, what changed, and the expected result. Use synthetic data only."
+          ></textarea>
+          <label class="toggle"
             ><input type="checkbox" id="shared" checked /> Search collective
             memory before solving</label
           ><button id="solve" class="primary">

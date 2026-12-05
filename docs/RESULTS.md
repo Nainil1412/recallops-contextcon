@@ -16,3 +16,11 @@ The shared arm sent approximately 21.8% less estimated stage-input context. It w
 Six tickets introduce issue families; 24 repeat them. 22 of those repeats reused an approved fix. Retrieval misses fell back to the same source runbooks. Accuracy measures fixture source adherence, not real-world support quality. The benchmark uses a synthetic reviewer.
 
 The raw rows and sanitized traces are in output/evidence. Account identifiers are removed from the published trace copy. Earlier release results remain historical observations. See METHODOLOGY.md and LOGIC-AUDIT.md for controls and limitations.
+
+## Version 0.2 technical checks
+
+The expanded suite passed ten full rounds of 50 tests (500 test executions). It covers authenticated operator/reviewer roles, tenant isolation, CSRF, isolated agent workers, transactional SQLite, restart/backup recovery, migration, proposed-resolution confirmation and rejection, and DOM-based interface behavior. DOM tests do not substitute for a Chrome walkthrough.
+
+A local HTTP/SQLite rules-mode load check completed 100 requests at concurrency 10 with zero failures and 100 persisted runs. Its p95 was 16.16 ms. This excludes model inference and Meko and is not a production capacity result.
+
+The Qwen 1.5B development evaluation produced 14/24 correct outcomes and seven incorrect positive proposals. Those historical runs predate mandatory proposal confirmation and labelled positives “resolved”; that label does not establish real resolution. No customer actions occurred. The model is not ready for autonomous support. Model development results are reported separately from deterministic fixture adherence.

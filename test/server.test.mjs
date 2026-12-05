@@ -81,7 +81,7 @@ test('loopback server rejects cross-origin mutations and serves a usable offline
     unfinished.on('error', () => {});
     unfinished.write('{');
     await new Promise((resolve) => setTimeout(resolve, 25));
-    const overlapping = await fetch('http://127.0.0.1:4398/api/solve', {
+    const overlapping = fetch('http://127.0.0.1:4398/api/solve', {
       method: 'POST',
       headers: {
         'X-RecallOps-Token': state.csrf,
@@ -89,9 +89,9 @@ test('loopback server rejects cross-origin mutations and serves a usable offline
       },
       body: '{}',
     });
-    assert.equal(overlapping.status, 409);
     unfinished.end('}');
     await once(unfinished, 'close');
+    assert.equal((await overlapping).status, 400);
   } finally {
     if (child.exitCode === null) {
       const exited = once(child, 'exit');

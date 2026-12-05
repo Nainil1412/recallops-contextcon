@@ -550,3 +550,37 @@ summary:focus-visible {
     padding: 18px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+body.signed-out main > :not(header):not(#login-panel) {
+  display: none !important;
+}
+#login-panel {
+  margin: 40px auto;
+  max-width: 520px;
+}
+#login-panel input {
+  margin-bottom: 18px;
+}
+textarea {
+  width: 100%;
+  background: #10150e;
+  color: #d7dfcf;
+  border: 1px solid #3d4935;
+  border-radius: 5px;
+  padding: 12px;
+  font: inherit;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+#custom-ticket {
+  margin-top: 4px;
+}
+label[for='custom-ticket'] {
+  margin-top: 18px;
+}
+#login-error {
+  color: #e0ba8e;
+  font-size: 12px;
+}

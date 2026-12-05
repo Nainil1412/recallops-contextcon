@@ -9,6 +9,14 @@ const node = (tag, text, className) => {
   return el;
 };
 async function refresh() {
+  const session = await (await fetch('/api/session')).json();
+  document.body.classList.toggle(
+    'signed-out',
+    session.authRequired && !session.principal,
+  );
+  $('login-panel').hidden = !(session.authRequired && !session.principal);
+  $('logout').hidden = !session.principal;
+  if (session.authRequired && !session.principal) { state = undefined; $('decision').replaceChildren(); $('memories').replaceChildren(); $('runs').replaceChildren(); $('ticket').replaceChildren(); selected=undefined; return; }
   const r = await fetch('/api/state');
   if (!r.ok) throw new Error('Could not load workspace');
   state = await r.json();
@@ -29,7 +37,7 @@ async function action(path, body) {
       body: JSON.stringify(body),
     });
     const data = await r.json();
-    if (!r.ok) throw new Error(data.error);
+    if (!r.ok) { if(r.status===401) await refresh(); throw new Error(data.error); }
     if (path === '/api/solve') selected = data.id;
     await refresh();
     $('notice').textContent =
@@ -37,7 +45,11 @@ async function action(path, body) {
         ? 'Fix approved. Another ticket can now reuse this learning.'
         : path === '/api/revoke'
           ? 'Memory revoked. Future resolutions will reject it.'
-          : 'Resolution complete. Follow the evidence below.';
+          : path === '/api/reject' ? 'Learning rejected. The ticket requires further review.'
+          : path === '/api/confirm' ? 'Resolution confirmed by the reviewer.'
+          : path === '/api/correct' ? 'Correction recorded. Inspect the learning before approving it for reuse.'
+          : data.status === 'proposed' ? 'Proposal ready. A reviewer must confirm the resolution.'
+          : 'Review complete. Follow the evidence below.';
   } catch (e) {
     $('notice').textContent = e.message;
   } finally {
@@ -50,6 +62,16 @@ function render() {
     state.mode === 'live'
       ? 'MEKO CONNECTED · FREE MODE'
       : 'OFFLINE FIXTURE · NO MEKO';
+  if (state.agentMode === 'local') $('mode').textContent += ' · LOCAL AI';
+  $('agent-kind').textContent =
+    state.agentMode === 'local'
+      ? 'Free local model · measured usage'
+      : 'Free deterministic rules';
+  if (state.principal) {
+    $('reviewer').value = state.principal.username;
+    $('reviewer').readOnly = true;
+  }
+  const canReview = !state.principal || state.principal.role === 'reviewer';
   if (!$('ticket').options.length)
     for (const t of state.tickets) {
       const o = node('option', `${t.id} · ${t.text}`);
@@ -91,8 +113,8 @@ function render() {
       ),
       node('p', m.steps.join(' ')),
     );
-    if (m.status === 'pending') {
-      const b = node('button', 'Approve for reuse');
+    if (m.status === 'pending' && canReview) {
+      const b = node('button', 'Confirm resolution and approve learning');
       b.onclick = () => {
         if (!$('reviewer').value.trim()) {
           $('notice').textContent = 'Enter the reviewer name before approving.';
@@ -102,6 +124,8 @@ function render() {
         action('/api/approve', { id: m.id, reviewer: $('reviewer').value });
       };
       card.append(b);
+      const reason=node('textarea'); reason.placeholder='Why is this learning incorrect?'; reason.setAttribute('aria-label','Rejection reason'); reason.maxLength=400;
+      const reject=node('button','Reject learning');reject.onclick=()=>action('/api/reject',{id:m.id,reviewer:$('reviewer').value,reason:reason.value});card.append(reason,reject);
     }
     if (m.status === 'approved') {
       card.append(
@@ -111,6 +135,7 @@ function render() {
         ),
       );
       const b = node('button', 'Revoke memory');
+      b.disabled = !canReview;
       b.onclick = () => action('/api/revoke', { id: m.id });
       card.append(b);
     }
@@ -138,20 +163,29 @@ function renderDecision() {
   resolution.append(
     node(
       'h3',
-      r.status === 'resolved'
+      ['resolved','proposed'].includes(r.status)
         ? `Source: ${r.proposal.source || 'No verified source'}`
         : 'No approved resolution — human review required',
     ),
   );
   const list = node('ol');
-  if (r.status === 'resolved')
+  if (['resolved','proposed'].includes(r.status))
     for (const s of r.proposal.steps) list.append(node('li', s));
   resolution.append(list);
   root.append(resolution);
+  if(r.status==='proposed'&&(!state.principal||state.principal.role==='reviewer')){
+    const confirm=node('button','Confirm resolution');confirm.onclick=()=>action('/api/confirm',{id:r.id,reviewer:$('reviewer').value});root.append(confirm);
+  }
+  if(['proposed','escalated'].includes(r.status)&&(!state.principal||state.principal.role==='reviewer')&&(state.sources||[]).length){
+    const form=node('div',undefined,'resolution');form.append(node('h3','Correct the diagnosis'));
+    const source=node('select');source.setAttribute('aria-label','Correct source');for(const book of state.sources){const option=node('option',`${book.id} · ${book.title}`);option.value=book.id;source.append(option);}
+    const note=node('textarea');note.placeholder='Explain the evidence for your correction';note.maxLength=400;note.setAttribute('aria-label','Correction evidence');
+    const save=node('button','Record human correction');save.onclick=()=>action('/api/correct',{id:r.id,source:source.value,note:note.value,reviewer:$('reviewer').value});form.append(source,note,save);root.append(form);
+  }
   root.append(
     node(
       'p',
-      `${r.latencyMs.toLocaleString()} ms end-to-end · ${r.usage.input_tokens.toLocaleString()} estimated input tokens (bytes ÷ 4; no model API used)`,
+      `${r.latencyMs.toLocaleString()} ms end-to-end · ${r.usage.input_tokens.toLocaleString()} ${r.usage.estimated ? 'estimated input tokens (bytes ÷ 4; rules mode)' : 'measured local-model input tokens (no paid API)'}`,
       'description',
     ),
   );
@@ -175,5 +209,27 @@ $('solve').onclick = () =>
   action('/api/solve', {
     ticketId: $('ticket').value,
     shared: $('shared').checked,
+    text: $('custom-ticket').value.trim() || undefined,
   });
+$('logout').onclick=async()=>{await action('/api/logout',{});};
+$('login-form').onsubmit = async (event) => {
+  event.preventDefault();
+  try {
+    const r = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: $('username').value,
+        password: $('password').value,
+      }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error);
+    $('password').value = '';
+    $('login-error').textContent = '';
+    await refresh();
+  } catch (error) {
+    $('login-error').textContent = error.message;
+  }
+};
 refresh().catch((e) => ($('notice').textContent = e.message));

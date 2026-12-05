@@ -1,6 +1,6 @@
 # Logic audit
 
-The earlier 16-test suite did not cover several important boundary conditions. Seven added regression tests reproduced failures before the fixes. The expanded suite now includes 28 tests, with ten complete passing runs recorded in `output/evidence/ten-pass-tests.json`.
+The earlier 16-test suite did not cover several important boundary conditions. Seven added regression tests reproduced failures before the fixes. The v0.1.2 suite included 28 tests, with ten complete passing runs recorded in `output/evidence/ten-pass-tests.json`.
 
 | Area                         | Previous behavior                                            | Audited behavior                                             |
 | ---------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -16,10 +16,18 @@ Additional checks cover unrelated questions that merely mention an issue keyword
 
 The interface labels escalations as requiring human review and suppresses proposed instruction lists for those outcomes. This UI change was inspected in source during this audit; a new browser walkthrough has not been performed while the final-submission handoff is pending.
 
-## Scope
+## Historical v0.1.2 scope
 
 This remains a rule-based prototype. It recognizes a bounded vocabulary and symptom patterns; it does not provide general language understanding. A customer identity and product scope are supplied by the synthetic fixture, not authenticated against a production system. The digest detects accidental envelope changes; it is not a signature against an attacker with write access to the local registry. Human approval uses a supplied reviewer name, without an authenticated reviewer identity.
 
 No customer-side remediation executes. Real integration still requires authenticated approvals, tenant-isolated storage, an appropriately evaluated reasoning model, and independent security review. Passing these checks does not establish absence of defects or guarantee a competition outcome.
 
 The HackerEarth attachment created before this audit must be replaced with the audited source ZIP before final entry. GitHub releases preserve earlier versions for provenance.
+
+## Version 0.2 changes
+
+Live and local-AI modes now require authenticated sessions. Operator and reviewer authority and tenant scope come from server-side accounts. SQLite WAL transactions persist run updates as well as memory status; a regression test verifies confirmation/rejection across restart. Revision checks reject stale writers. A first-time legacy migration preserves the original JSON file.
+
+Local inference uses three isolated workers, separate Meko agent namespaces, structured source selection and actual token counts. Proposed instructions match canonical steps but may still select the wrong problem. Local-AI and custom-ticket results therefore remain proposals until a reviewer confirms them. Reviewers can reject pending learnings with a reason. Reused proposals recheck revocation before confirmation.
+
+The interface exposes proposed steps to reviewers, hides approval controls from operators, escapes ticket text, and clears private evidence on sign-out. Tests cover the DOM and HTTP role boundaries. A current Chrome walkthrough remains pending while browser control is with the user. These checks do not establish absence of bugs or autonomous model accuracy.

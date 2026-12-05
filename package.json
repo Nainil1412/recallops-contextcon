@@ -1,15 +1,25 @@
 {
   "name": "recallops",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=24.0"
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.mjs",
     "test": "node --test test/*.test.mjs",
     "benchmark": "node --env-file-if-exists=.env src/benchmark.mjs",
-    "doctor": "node --env-file-if-exists=.env src/doctor.mjs"
+    "doctor": "node --env-file-if-exists=.env src/doctor.mjs",
+    "local:model": "node --env-file-if-exists=.env src/start-local.mjs",
+    "setup:accounts": "node src/bootstrap.mjs",
+    "setup:local": "node src/setup-local.mjs",
+    "evaluate:local": "node --env-file-if-exists=.env src/evaluate-local.mjs",
+    "test:load": "node src/load-test.mjs",
+    "test:ten": "node src/verify-ten.mjs",
+    "benchmark:local": "node --env-file-if-exists=.env src/benchmark-local.mjs"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12"
   }
 }

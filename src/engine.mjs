@@ -117,18 +117,43 @@ export class Engine {
         output: output.value,
         usage: output.usage,
         model: output.model,
+        agentInstance: output.agentInstance || 'in-process-rules',
+        modelHash: output.modelHash || null,
       });
       if (this.meko) {
+        const actorAgentId = this.model.separateAgents
+          ? `recallops:${agent.toLowerCase()}`
+          : 'recallops';
+        let actorConversation = conversation;
+        if (this.model.separateAgents) {
+          const actor = await this.meko.call('conversation_create', {
+            agent_id: actorAgentId,
+            session_id: randomUUID(),
+            title: `${ticket.id}: ${agent}`,
+            metadata: {
+              parentConversation: conversation,
+              agentInstance: output.agentInstance,
+            },
+          });
+          actorConversation =
+            actor.conversation_id ||
+            actor.data?.conversation_id ||
+            actor.id ||
+            actor.data?.id;
+          if (!actorConversation)
+            throw new Error('Agent conversation could not be created');
+          trace.at(-1).detail.conversation = actorConversation;
+        }
         await this.meko.call('conversation_add_message', {
-          conversation_id: conversation,
-          agent_id: 'recallops',
+          conversation_id: actorConversation,
+          agent_id: actorAgentId,
           input: JSON.stringify(input),
           output: JSON.stringify(output.value),
           metadata: { role: agent },
         });
         if (!output.usage.estimated)
           await this.meko.call('track_token_usage', {
-            conversation_id: conversation,
+            conversation_id: actorConversation,
             name: agent,
             input_tokens: output.usage.input_tokens,
             output_tokens: output.usage.output_tokens,
@@ -288,7 +313,7 @@ export class Engine {
       issue: triage.issue,
       shared,
       mode: this.meko ? 'live' : 'offline',
-      status: approved ? 'resolved' : 'escalated',
+      status: approved ? (this.model.separateAgents||ticket.id.startsWith('CUSTOM-')?'proposed':'resolved') : 'escalated',
       proposal,
       reused: memory?.id || null,
       conversation,
@@ -411,6 +436,7 @@ export class Engine {
       return {
         ...state,
         memories: state.memories.map((m) => (m.id === id ? next : m)),
+        runs:state.runs.map(run=>run.candidateId===id&&run.status==='proposed'?{...run,status:'resolved',confirmedBy:reviewer,confirmedAt:this.now().toISOString()}:run),
       };
     });
     return next;
@@ -429,5 +455,38 @@ export class Engine {
       };
     });
     return next;
+  }
+  async confirmRun(id,reviewer){
+    if(typeof reviewer!=='string'||!reviewer.trim())throw new Error('Reviewer name required');
+    const run=this.state.runs.find(r=>r.id===id);
+    if(!run||run.status!=='proposed')throw new Error('Proposed resolution not found');
+    if(run.candidateId){await this.approve(run.candidateId,reviewer);return this.state.runs.find(r=>r.id===id);}
+    let confirmed;
+    await this.commit(state=>{
+      const current=state.runs.find(r=>r.id===id);if(!current||current.status!=='proposed')throw new Error('Resolution changed before confirmation');
+      const book=runbooks.find(b=>b.id===current.proposal.source&&b.issue===current.issue&&b.version===current.ticket.version);
+      if(!book||current.ticket.product!=='StudioCloud'||JSON.stringify(book.steps)!==JSON.stringify(current.proposal.steps))throw new Error('Resolution no longer matches current source');
+      if(current.reused){const memory=state.memories.find(m=>m.id===current.reused);if(!memory||gate(memory,current.ticket,this.now()))throw new Error('Reused learning is no longer eligible');}
+      confirmed={...current,status:'resolved',confirmedBy:reviewer,confirmedAt:this.now().toISOString()};return{...state,runs:state.runs.map(r=>r.id===id?confirmed:r)};
+    });return confirmed;
+  }
+  async rejectCandidate(id,reviewer,reason){
+    if(typeof reviewer!=='string'||!reviewer.trim())throw new Error('Reviewer name required');
+    if(typeof reason!=='string'||reason.trim().length<5||reason.length>400)throw new Error('A review reason of 5–400 characters is required');
+    let rejected;await this.commit(state=>{const current=state.memories.find(m=>m.id===id);if(!current||current.status!=='pending')throw new Error('Pending learning not found');rejected={...current,status:'rejected',reviewer,reviewReason:reason.trim(),reviewedAt:this.now().toISOString()};return{...state,memories:state.memories.map(m=>m.id===id?rejected:m),runs:state.runs.map(r=>r.candidateId===id?{...r,status:'escalated',reviewReason:reason.trim()}:r)};});return rejected;
+  }
+  async correctRun(id,source,reviewer,note){
+    if(typeof reviewer!=='string'||!reviewer.trim())throw new Error('Reviewer name required');
+    if(typeof note!=='string'||note.trim().length<5||note.length>400)throw new Error('A correction reason of 5–400 characters is required');
+    let corrected;
+    await this.commit(state=>{
+      const current=state.runs.find(r=>r.id===id);
+      if(!current||!['proposed','escalated'].includes(current.status))throw new Error('Reviewable ticket not found');
+      const book=runbooks.find(b=>b.id===source&&b.version===current.ticket.version);
+      if(!book||current.ticket.product!=='StudioCloud')throw new Error('Correction requires a current supported source');
+      const candidate={id:randomUUID(),tenant:current.ticket.tenant,product:current.ticket.product,issue:book.issue,version:book.version,status:'pending',source:book.id,steps:[...book.steps],learnedFrom:current.ticket.id,writer:'Human reviewer',correctedBy:reviewer.trim(),correctionReason:note.trim(),expiresAt:new Date(+this.now()+30*86400000).toISOString()};
+      corrected={...current,status:'proposed',issue:book.issue,proposal:{source:book.id,steps:[...book.steps]},candidateId:candidate.id,reused:null,trace:[...current.trace,{at:this.now().toISOString(),agent:'Human reviewer',action:'Correct diagnosis',detail:{reviewer:reviewer.trim(),source:book.id,reason:note.trim()}}]};
+      return {...state,runs:state.runs.map(r=>r.id===id?corrected:r),memories:[...state.memories.map(m=>m.id===current.candidateId&&m.status==='pending'?{...m,status:'rejected',reviewer:reviewer.trim(),reviewReason:'Superseded by a reviewed correction'}:m),candidate]};
+    });return corrected;
   }
 }

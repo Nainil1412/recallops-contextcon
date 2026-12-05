@@ -26,7 +26,7 @@ export class Meko {
     if (this.session) headers['Mcp-Session-Id'] = this.session;
     if (this.protocol) headers['MCP-Protocol-Version'] = this.protocol;
     const id = randomUUID();
-    const response = await this.fetcher(this.url, {
+    const request = {
       method: 'POST',
       headers,
       body: JSON.stringify({
@@ -36,7 +36,16 @@ export class Meko {
         params,
       }),
       signal: AbortSignal.timeout(45000),
-    });
+    };
+    let response;
+    for(let attempt=0;attempt<3;attempt++){
+      try{response=await this.fetcher(this.url,request);break;}
+      catch(error){
+        // A connection timeout occurs before an HTTP request is sent. Never
+        // replay a mutation after a socket error, response timeout or HTTP error.
+        if(error.cause?.code!=='UND_ERR_CONNECT_TIMEOUT'||attempt===2)throw error;
+      }
+    }
     if (!response.ok)
       throw new Error(
         `Meko HTTP ${response.status} for ${method}; check credentials, grants and quotas`,

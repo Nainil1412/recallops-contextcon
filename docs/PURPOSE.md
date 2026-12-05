@@ -26,4 +26,4 @@ It demonstrates the central requirement in a short story: resolve, review, remem
 
 ## What remains beyond the prototype
 
-The shipped free mode uses bounded deterministic stages. A general-purpose support agent would need broader retrieval, a free local model or another appropriately provisioned model, stronger identity and authorization, durable multiuser storage, and evaluation on unseen real-world problems. Paid APIs are not enabled by this project.
+The default offline demo uses bounded deterministic stages. Optional local AI, role-based sessions and SQLite storage are implemented. A general-purpose support system still needs broader validated retrieval, reliable model evaluation on unseen real-world problems, production identity and stronger infrastructure isolation. Paid APIs are not enabled by this project.

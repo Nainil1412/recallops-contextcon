@@ -1,0 +1,244 @@
+{
+  "id": "c3e3cee8-a5b2-4515-86f5-51bb32b87561",
+  "ticket": {
+    "id": "T-1001",
+    "text": "Webhook signature mismatch after middleware update",
+    "product": "StudioCloud",
+    "version": "2",
+    "tenant": "demo-studio",
+    "language": "en"
+  },
+  "issue": "webhook",
+  "shared": false,
+  "mode": "live",
+  "status": "proposed",
+  "proposal": {
+    "source": "KB-101",
+    "steps": [
+      "Read the raw request body before JSON parsing.",
+      "Verify the HMAC with the current signing secret.",
+      "Replay the failed event with its original event ID."
+    ]
+  },
+  "reused": null,
+  "trace": [
+    {
+      "at": "2026-12-05T08:49:45.410Z",
+      "agent": "Triage",
+      "action": "Decision",
+      "detail": {
+        "input": {
+          "ticket": {
+            "id": "T-1001",
+            "text": "Webhook signature mismatch after middleware update",
+            "product": "StudioCloud",
+            "version": "2",
+            "tenant": "demo-studio",
+            "language": "en"
+          },
+          "shape": {
+            "issue": "one of webhook, invite, invoice, upload, timezone, stock, unknown"
+          }
+        },
+        "output": {
+          "issue": "webhook"
+        },
+        "usage": {
+          "input_tokens": 422,
+          "output_tokens": 7,
+          "estimated": false
+        },
+        "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "agentInstance": "Triage:1",
+        "modelHash": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+      }
+    },
+    {
+      "at": "2026-12-05T08:49:51.722Z",
+      "agent": "Memory steward",
+      "action": "Validate evidence",
+      "detail": {
+        "rejected": [],
+        "registryRejections": [],
+        "eligible": []
+      }
+    },
+    {
+      "at": "2026-12-05T08:49:53.926Z",
+      "agent": "Specialist",
+      "action": "Decision",
+      "detail": {
+        "input": {
+          "ticket": {
+            "id": "T-1001",
+            "text": "Webhook signature mismatch after middleware update",
+            "product": "StudioCloud",
+            "version": "2",
+            "tenant": "demo-studio",
+            "language": "en"
+          },
+          "issue": "webhook",
+          "context": {
+            "runbooks": [
+              {
+                "id": "KB-101",
+                "issue": "webhook",
+                "title": "Webhook signature mismatch",
+                "version": "2",
+                "steps": [
+                  "Read the raw request body before JSON parsing.",
+                  "Verify the HMAC with the current signing secret.",
+                  "Replay the failed event with its original event ID."
+                ]
+              },
+              {
+                "id": "KB-102",
+                "issue": "invite",
+                "title": "Expired organization invitation",
+                "version": "2",
+                "steps": [
+                  "Revoke the expired invitation.",
+                  "Generate a new single-use invitation from the organization settings.",
+                  "Confirm the recipient joins the intended organization."
+                ]
+              },
+              {
+                "id": "KB-103",
+                "issue": "invoice",
+                "title": "Duplicate invoice after retry",
+                "version": "2",
+                "steps": [
+                  "Find both invoice records using the request idempotency key.",
+                  "Keep the original invoice and void the duplicate draft.",
+                  "Retry using the original idempotency key."
+                ]
+              },
+              {
+                "id": "KB-104",
+                "issue": "upload",
+                "title": "Attachment upload rejected",
+                "version": "2",
+                "steps": [
+                  "Confirm the file is a supported PDF or PNG under 5 MB.",
+                  "Request a fresh signed upload URL.",
+                  "Upload once and confirm the checksum matches."
+                ]
+              },
+              {
+                "id": "KB-105",
+                "issue": "timezone",
+                "title": "Consultation displayed on wrong day",
+                "version": "2",
+                "steps": [
+                  "Read the stored UTC appointment timestamp.",
+                  "Set the account IANA timezone to the customer location.",
+                  "Render the timestamp in that timezone without slicing the UTC date."
+                ]
+              },
+              {
+                "id": "KB-106",
+                "issue": "stock",
+                "title": "Stock reserved after cancelled order",
+                "version": "2",
+                "steps": [
+                  "Check the cancellation transaction is committed.",
+                  "Release only the reservation belonging to the cancelled order.",
+                  "Recalculate available stock and confirm other reservations remain."
+                ]
+              }
+            ]
+          },
+          "shape": {
+            "source": "KB identifier",
+            "steps": [
+              "exact source step text"
+            ]
+          }
+        },
+        "output": {
+          "source": "KB-101",
+          "steps": [
+            "Read the raw request body before JSON parsing.",
+            "Verify the HMAC with the current signing secret.",
+            "Replay the failed event with its original event ID."
+          ]
+        },
+        "usage": {
+          "input_tokens": 712,
+          "output_tokens": 10,
+          "estimated": false
+        },
+        "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "agentInstance": "Specialist:2",
+        "modelHash": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+      }
+    },
+    {
+      "at": "2026-12-05T08:50:05.756Z",
+      "agent": "Reviewer",
+      "action": "Decision",
+      "detail": {
+        "input": {
+          "ticket": {
+            "id": "T-1001",
+            "text": "Webhook signature mismatch after middleware update",
+            "product": "StudioCloud",
+            "version": "2",
+            "tenant": "demo-studio",
+            "language": "en"
+          },
+          "proposal": {
+            "source": "KB-101",
+            "steps": [
+              "Read the raw request body before JSON parsing.",
+              "Verify the HMAC with the current signing secret.",
+              "Replay the failed event with its original event ID."
+            ]
+          },
+          "authoritative": {
+            "id": "KB-101",
+            "issue": "webhook",
+            "title": "Webhook signature mismatch",
+            "version": "2",
+            "steps": [
+              "Read the raw request body before JSON parsing.",
+              "Verify the HMAC with the current signing secret.",
+              "Replay the failed event with its original event ID."
+            ]
+          },
+          "shape": {
+            "approved": "boolean",
+            "reason": "short evidence based explanation"
+          }
+        },
+        "output": {
+          "approved": true
+        },
+        "usage": {
+          "input_tokens": 406,
+          "output_tokens": 5,
+          "estimated": false
+        },
+        "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "agentInstance": "Reviewer:3",
+        "modelHash": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+      }
+    },
+    {
+      "at": "2026-12-05T08:50:12.476Z",
+      "agent": "Reviewer",
+      "action": "Enforce source contract",
+      "detail": {
+        "approved": true,
+        "reason": "Current source and all steps verified"
+      }
+    }
+  ],
+  "latencyMs": 30467.55,
+  "usage": {
+    "input_tokens": 1540,
+    "output_tokens": 22,
+    "estimated": false
+  },
+  "createdAt": "2026-12-05T08:50:12.476Z"
+}

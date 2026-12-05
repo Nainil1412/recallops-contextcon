@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-05T08:48:50.376Z",
+  "datasetHash": "7e6c9649d6a86d5336ed8bf66f58154f2976d5a9a095178ba7d6fe93322cbb4f",
+  "method": "Authored development cases used to evaluate and refine the prompts. Labels are used only by this scorer. This is development-set performance, not independently collected user tickets or an untouched holdout.",
+  "summary": {
+    "tasks": 24,
+    "correct": 16,
+    "falseResolutions": 6,
+    "correctEscalations": 7,
+    "errors": 0,
+    "measuredInputTokens": 37054,
+    "measuredOutputTokens": 505
+  }
+}
