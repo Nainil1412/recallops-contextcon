@@ -1,0 +1,9 @@
+{
+  "purpose": "Configuration frozen before first holdout evaluation. No held-out results have been inspected.",
+  "sha256": {
+    "src/local-inference.py": "c767ac274b3e51839c84460b81728edc057e35bd4440ad6ccbfb0851e8b399a4",
+    "src/local-model.mjs": "87f9ab7ce48a4c34599127b3b9eed6219414ca5f947ae4cd6af7ef847081f157",
+    "model-manifest.json": "46efad5d508307647c1fc8c55666809437a0fe7d1773a65c5721957204bd3c86",
+    "evaluation/holdout.json": "08274966126a2f5391bd3321a539343428594da49221e3030b311edadbc9c8d3"
+  }
+}

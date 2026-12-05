@@ -14,7 +14,7 @@ Meko stores approved memories, ticket conversations, searchable runbooks and the
 
 ## Instructions to run
 
-Install Node.js 24 or newer. Extract the source archive, copy .env.example to .env and run npm start. Open http://127.0.0.1:4317. No dependency installation is needed. Offline fixtures work without an account. For live mode, configure your own free Meko key and default datapack ID, run npm run doctor, then node --env-file-if-exists=.env src/setup.mjs. Restart npm start. Run npm ci before npm test. Run npm run benchmark for the rules-only paired comparison. For authenticated review and SQLite, run npm run setup:accounts. Optional local AI: npm run setup:local, then npm run local:model in another terminal.
+Install Node.js 24 or newer. Extract the source archive, copy .env.example to .env and run npm start. Open http://127.0.0.1:4317. No dependency installation is needed. Offline fixtures work without an account. For live mode, configure your own free Meko key and default datapack ID, run npm run doctor, then node --env-file-if-exists=.env src/setup.mjs, then npm run setup:accounts before restarting npm start. Run npm ci before npm test. Run npm run benchmark for the rules-only paired comparison. For authenticated review and SQLite, run npm run setup:accounts. Optional local AI: npm run setup:local, then npm run local:model in another terminal.
 
 ## Demonstration sequence
 

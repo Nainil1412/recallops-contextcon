@@ -21,7 +21,10 @@ const store =
   process.env.RECALLOPS_STORE === 'sqlite'
     ? createSqliteStore(join(directory, 'recallops.sqlite'))
     : createStore(directory);
-const state = process.env.RECALLOPS_STORE === 'sqlite' ? await migrateLegacy(store,directory) : await store.load();
+const state =
+  process.env.RECALLOPS_STORE === 'sqlite'
+    ? await migrateLegacy(store, directory)
+    : await store.load();
 let meko;
 if (live) {
   meko = new Meko();
@@ -145,7 +148,7 @@ const server = createServer(async (req, res) => {
       return json(res, 401, { error: 'Sign in required' });
     if (req.method === 'GET' && path === '/api/state')
       return json(res, 200, {
-        sources:runbooks.map(({id,title})=>({id,title})),
+        sources: runbooks.map(({ id, title }) => ({ id, title })),
         memories: state.memories.filter(
           (m) => !principal || m.tenant === principal.tenant,
         ),
@@ -247,17 +250,72 @@ const server = createServer(async (req, res) => {
           );
         return json(res, 200, await engine.revoke(body.id));
       }
-      if(path==='/api/confirm'){
-        const run=state.runs.find(r=>r.id===body.id);if(auth)auth.requireReviewer(principal,run?{tenant:run.ticket.tenant}:null);
-        return json(res,200,await engine.confirmRun(body.id,principal?.username||body.reviewer));
+      if (path === '/api/confirm') {
+        const run = state.runs.find((r) => r.id === body.id);
+        if (auth)
+          auth.requireReviewer(
+            principal,
+            run ? { tenant: run.ticket.tenant } : null,
+          );
+        return json(
+          res,
+          200,
+          await engine.confirmRun(
+            body.id,
+            principal?.username || body.reviewer,
+          ),
+        );
       }
-      if(path==='/api/reject'){
-        if(auth)auth.requireReviewer(principal,state.memories.find(m=>m.id===body.id));
-        return json(res,200,await engine.rejectCandidate(body.id,principal?.username||body.reviewer,body.reason));
+      if (path === '/api/reject-resolution') {
+        const run = state.runs.find((r) => r.id === body.id);
+        if (auth)
+          auth.requireReviewer(
+            principal,
+            run ? { tenant: run.ticket.tenant } : null,
+          );
+        return json(
+          res,
+          200,
+          await engine.rejectRun(
+            body.id,
+            principal?.username || body.reviewer,
+            body.reason,
+          ),
+        );
       }
-      if(path==='/api/correct'){
-        const run=state.runs.find(r=>r.id===body.id);if(auth)auth.requireReviewer(principal,run?{tenant:run.ticket.tenant}:null);
-        return json(res,200,await engine.correctRun(body.id,body.source,principal?.username||body.reviewer,body.note));
+      if (path === '/api/reject') {
+        if (auth)
+          auth.requireReviewer(
+            principal,
+            state.memories.find((m) => m.id === body.id),
+          );
+        return json(
+          res,
+          200,
+          await engine.rejectCandidate(
+            body.id,
+            principal?.username || body.reviewer,
+            body.reason,
+          ),
+        );
+      }
+      if (path === '/api/correct') {
+        const run = state.runs.find((r) => r.id === body.id);
+        if (auth)
+          auth.requireReviewer(
+            principal,
+            run ? { tenant: run.ticket.tenant } : null,
+          );
+        return json(
+          res,
+          200,
+          await engine.correctRun(
+            body.id,
+            body.source,
+            principal?.username || body.reviewer,
+            body.note,
+          ),
+        );
       }
       return json(res, 404, { error: 'Not found' });
     } finally {

@@ -16,7 +16,15 @@ async function refresh() {
   );
   $('login-panel').hidden = !(session.authRequired && !session.principal);
   $('logout').hidden = !session.principal;
-  if (session.authRequired && !session.principal) { state = undefined; $('decision').replaceChildren(); $('memories').replaceChildren(); $('runs').replaceChildren(); $('ticket').replaceChildren(); selected=undefined; return; }
+  if (session.authRequired && !session.principal) {
+    state = undefined;
+    $('decision').replaceChildren();
+    $('memories').replaceChildren();
+    $('runs').replaceChildren();
+    $('ticket').replaceChildren();
+    selected = undefined;
+    return;
+  }
   const r = await fetch('/api/state');
   if (!r.ok) throw new Error('Could not load workspace');
   state = await r.json();
@@ -37,7 +45,10 @@ async function action(path, body) {
       body: JSON.stringify(body),
     });
     const data = await r.json();
-    if (!r.ok) { if(r.status===401) await refresh(); throw new Error(data.error); }
+    if (!r.ok) {
+      if (r.status === 401) await refresh();
+      throw new Error(data.error);
+    }
     if (path === '/api/solve') selected = data.id;
     await refresh();
     $('notice').textContent =
@@ -45,11 +56,15 @@ async function action(path, body) {
         ? 'Fix approved. Another ticket can now reuse this learning.'
         : path === '/api/revoke'
           ? 'Memory revoked. Future resolutions will reject it.'
-          : path === '/api/reject' ? 'Learning rejected. The ticket requires further review.'
-          : path === '/api/confirm' ? 'Resolution confirmed by the reviewer.'
-          : path === '/api/correct' ? 'Correction recorded. Inspect the learning before approving it for reuse.'
-          : data.status === 'proposed' ? 'Proposal ready. A reviewer must confirm the resolution.'
-          : 'Review complete. Follow the evidence below.';
+          : path === '/api/reject' || path === '/api/reject-resolution'
+            ? 'Learning rejected. The ticket requires further review.'
+            : path === '/api/confirm'
+              ? 'Resolution confirmed by the reviewer.'
+              : path === '/api/correct'
+                ? 'Correction recorded. Inspect the learning before approving it for reuse.'
+                : data.status === 'proposed'
+                  ? 'Proposal ready. A reviewer must confirm the resolution.'
+                  : 'Review complete. Follow the evidence below.';
   } catch (e) {
     $('notice').textContent = e.message;
   } finally {
@@ -90,7 +105,10 @@ function render() {
     const b = node('button', undefined, 'run-button');
     b.append(
       node('span', `${r.ticket.id} · ${r.issue}`),
-      node('small', r.reused ? '↗ MEMORY REUSED' : r.status.toUpperCase()),
+      node(
+        'small',
+        `${r.status.toUpperCase()}${r.reused ? ' · MEMORY REUSED' : ''}`,
+      ),
     );
     b.onclick = () => {
       selected = r.id;
@@ -124,8 +142,18 @@ function render() {
         action('/api/approve', { id: m.id, reviewer: $('reviewer').value });
       };
       card.append(b);
-      const reason=node('textarea'); reason.placeholder='Why is this learning incorrect?'; reason.setAttribute('aria-label','Rejection reason'); reason.maxLength=400;
-      const reject=node('button','Reject learning');reject.onclick=()=>action('/api/reject',{id:m.id,reviewer:$('reviewer').value,reason:reason.value});card.append(reason,reject);
+      const reason = node('textarea');
+      reason.placeholder = 'Why is this learning incorrect?';
+      reason.setAttribute('aria-label', 'Rejection reason');
+      reason.maxLength = 400;
+      const reject = node('button', 'Reject learning');
+      reject.onclick = () =>
+        action('/api/reject', {
+          id: m.id,
+          reviewer: $('reviewer').value,
+          reason: reason.value,
+        });
+      card.append(reason, reject);
     }
     if (m.status === 'approved') {
       card.append(
@@ -155,7 +183,7 @@ function renderDecision() {
     node('h3', r.ticket.text, 'trace-title'),
     node(
       'span',
-      `${r.ticket.id} · ${r.status.toUpperCase()} · ${r.status !== 'resolved' ? 'HUMAN REVIEW REQUIRED' : r.reused ? 'REUSED VERIFIED FIX' : 'FIRST-PASS RESOLUTION'}`,
+      `${r.ticket.id} · ${r.usage.estimated ? 'RULES FIXTURE' : 'LOCAL AI'} · ${r.status.toUpperCase()} · ${r.status !== 'resolved' ? 'HUMAN REVIEW REQUIRED' : r.reused ? 'REUSED VERIFIED FIX' : 'FIRST-PASS RESOLUTION'}`,
       'pill',
     ),
   );
@@ -163,24 +191,65 @@ function renderDecision() {
   resolution.append(
     node(
       'h3',
-      ['resolved','proposed'].includes(r.status)
+      ['resolved', 'proposed'].includes(r.status)
         ? `Source: ${r.proposal.source || 'No verified source'}`
         : 'No approved resolution — human review required',
     ),
   );
   const list = node('ol');
-  if (['resolved','proposed'].includes(r.status))
+  if (['resolved', 'proposed'].includes(r.status))
     for (const s of r.proposal.steps) list.append(node('li', s));
   resolution.append(list);
   root.append(resolution);
-  if(r.status==='proposed'&&(!state.principal||state.principal.role==='reviewer')){
-    const confirm=node('button','Confirm resolution');confirm.onclick=()=>action('/api/confirm',{id:r.id,reviewer:$('reviewer').value});root.append(confirm);
+  if (
+    r.status === 'proposed' &&
+    (!state.principal || state.principal.role === 'reviewer')
+  ) {
+    const confirm = node('button', 'Confirm resolution');
+    confirm.onclick = () =>
+      action('/api/confirm', { id: r.id, reviewer: $('reviewer').value });
+    root.append(confirm);
+    const reason = node('textarea');
+    reason.placeholder = 'Why does this proposal need escalation?';
+    reason.setAttribute('aria-label', 'Resolution rejection reason');
+    reason.maxLength = 400;
+    const reject = node('button', 'Escalate this proposal');
+    reject.onclick = () =>
+      action('/api/reject-resolution', {
+        id: r.id,
+        reviewer: $('reviewer').value,
+        reason: reason.value,
+      });
+    root.append(reason, reject);
   }
-  if(['proposed','escalated'].includes(r.status)&&(!state.principal||state.principal.role==='reviewer')&&(state.sources||[]).length){
-    const form=node('div',undefined,'resolution');form.append(node('h3','Correct the diagnosis'));
-    const source=node('select');source.setAttribute('aria-label','Correct source');for(const book of state.sources){const option=node('option',`${book.id} · ${book.title}`);option.value=book.id;source.append(option);}
-    const note=node('textarea');note.placeholder='Explain the evidence for your correction';note.maxLength=400;note.setAttribute('aria-label','Correction evidence');
-    const save=node('button','Record human correction');save.onclick=()=>action('/api/correct',{id:r.id,source:source.value,note:note.value,reviewer:$('reviewer').value});form.append(source,note,save);root.append(form);
+  if (
+    ['proposed', 'escalated'].includes(r.status) &&
+    (!state.principal || state.principal.role === 'reviewer') &&
+    (state.sources || []).length
+  ) {
+    const form = node('div', undefined, 'resolution');
+    form.append(node('h3', 'Correct the diagnosis'));
+    const source = node('select');
+    source.setAttribute('aria-label', 'Correct source');
+    for (const book of state.sources) {
+      const option = node('option', `${book.id} · ${book.title}`);
+      option.value = book.id;
+      source.append(option);
+    }
+    const note = node('textarea');
+    note.placeholder = 'Explain the evidence for your correction';
+    note.maxLength = 400;
+    note.setAttribute('aria-label', 'Correction evidence');
+    const save = node('button', 'Record human correction');
+    save.onclick = () =>
+      action('/api/correct', {
+        id: r.id,
+        source: source.value,
+        note: note.value,
+        reviewer: $('reviewer').value,
+      });
+    form.append(source, note, save);
+    root.append(form);
   }
   root.append(
     node(
@@ -211,7 +280,9 @@ $('solve').onclick = () =>
     shared: $('shared').checked,
     text: $('custom-ticket').value.trim() || undefined,
   });
-$('logout').onclick=async()=>{await action('/api/logout',{});};
+$('logout').onclick = async () => {
+  await action('/api/logout', {});
+};
 $('login-form').onsubmit = async (event) => {
   event.preventDefault();
   try {

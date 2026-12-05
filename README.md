@@ -20,6 +20,7 @@ For real Meko retrieval, create a free Meko account, create a key in Settings > 
 ```sh
 npm run doctor
 node --env-file-if-exists=.env src/setup.mjs
+npm run setup:accounts
 npm start
 ```
 
@@ -95,3 +96,9 @@ The setup downloads free model weights and installs pinned Python inference depe
 Local AI and custom-ticket outputs are proposals. A reviewer must confirm a proposal before it becomes a resolved outcome or reusable learning. A reviewer may reject a pending learning with a reason. Canonical source matching prevents invented steps, but does not prove that the source fits the customer’s problem. No customer system action is executed.
 
 `npm run evaluate:local` evaluates authored development cases, including unfamiliar wording, unsupported questions, ambiguity and injection attempts. These cases have been used to refine prompts and are not an untouched holdout. The current small-model development results contain errors; do not interpret the rules benchmark’s perfect fixture adherence as language-model accuracy. `npm run test:load` measures a local rules-only HTTP/SQLite fixture, excluding Meko and inference latency.
+
+## Portable recorded walkthrough
+
+Open `docs/replay/index.html` directly in a browser, or extract the separate replay ZIP. It makes no API calls and needs no account. It replays actual sanitized v0.1.2 rules-mode Meko traces, with clear labels distinguishing recorded evidence from current local-AI development. Hosted publication was unavailable during the Sites workspace migration; no deployed URL is claimed.
+
+Approved memory examples retain the observed problem. In shared mode, Meko retrieves eligible examples before triage; only locally approved, current, same-tenant references are passed to the agent. Authority is rechecked after retrieval, so concurrent revocation prevents an example from being presented as reviewed. The specialist receives a compact source/problem/steps projection after the gate, while the full envelope remains in the audit registry.

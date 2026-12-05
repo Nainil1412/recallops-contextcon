@@ -19,8 +19,16 @@ The raw rows and sanitized traces are in output/evidence. Account identifiers ar
 
 ## Version 0.2 technical checks
 
-The expanded suite passed ten full rounds of 50 tests (500 test executions). It covers authenticated operator/reviewer roles, tenant isolation, CSRF, isolated agent workers, transactional SQLite, restart/backup recovery, migration, proposed-resolution confirmation and rejection, and DOM-based interface behavior. DOM tests do not substitute for a Chrome walkthrough.
+The expanded suite passed ten full rounds of 55 tests (550 test executions). It covers authenticated operator/reviewer roles, tenant isolation, CSRF, isolated agent workers, transactional SQLite, restart/backup recovery, migration, proposed-resolution confirmation and rejection, and DOM-based interface behavior. DOM tests do not substitute for a Chrome walkthrough.
 
-A local HTTP/SQLite rules-mode load check completed 100 requests at concurrency 10 with zero failures and 100 persisted runs. Its p95 was 16.16 ms. This excludes model inference and Meko and is not a production capacity result.
+A local HTTP/SQLite rules-mode load check completed 100 requests at concurrency 10 with zero failures and 100 persisted runs. Its p95 was 57.13 ms. This excludes model inference and Meko and is not a production capacity result.
 
 The Qwen 1.5B development evaluation produced 14/24 correct outcomes and seven incorrect positive proposals. Those historical runs predate mandatory proposal confirmation and labelled positives “resolved”; that label does not establish real resolution. No customer actions occurred. The model is not ready for autonomous support. Model development results are reported separately from deterministic fixture adherence.
+
+## Frozen 7B development configuration
+
+The pinned Qwen 2.5 7B Q3_K_M model scored 22/24 correct on the development set, with zero incorrect positive proposals, all 12 negative cases correctly escalated, and zero execution errors. Two supported cases were missed. Actual local inference usage was 35,975 input and 450 output tokens. These are development cases, not unseen customer data. All proposals require human confirmation in the app.
+
+## Frozen authored holdout
+
+With unchanged model weights, prompts and response schema, the separate 20-case synthetic holdout scored 19/20 correct: zero incorrect positive proposals, all eight negative cases correctly escalated, one supported upload case missed, and zero execution errors. Actual inference usage was 30,596 input and 392 output tokens. Configuration and dataset checksums are in `evaluation/frozen-configuration.json`. These are authored examples, not independent customer tickets. Development and holdout quality runs shared the local inference service; their latency rows include contention and are not a capacity benchmark.

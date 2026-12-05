@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-05T09:17:29.095782+00:00",
+  "purpose": "Configuration hashes for the final 30-per-arm local-AI/Meko benchmark. Core files are fixed during measurement.",
+  "sha256": {
+    "src/engine.mjs": "56a14d530539f74c3d9a88c0219bcf25416f271f977a50da19b370e8d23be04b",
+    "src/local-model.mjs": "87f9ab7ce48a4c34599127b3b9eed6219414ca5f947ae4cd6af7ef847081f157",
+    "src/local-inference.py": "c767ac274b3e51839c84460b81728edc057e35bd4440ad6ccbfb0851e8b399a4",
+    "src/benchmark-local.mjs": "9eae1be1674bb3b41b044bc71d0129c2c5dd82a8c95bb5a5ff1c048b4b59f6ec",
+    "src/fixtures.mjs": "b98eaebc9a4a344a3081fbf97e62a5ae35bba196e1f98af2a045a69a669bcb0d",
+    "model-manifest.json": "46efad5d508307647c1fc8c55666809437a0fe7d1773a65c5721957204bd3c86"
+  }
+}

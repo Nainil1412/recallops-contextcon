@@ -89,11 +89,33 @@ test('HTTP sessions enforce reviewer identity, tenant boundaries, CSRF and logou
     ).json();
     assert.equal(result.ticket.tenant, 'A');
     assert.ok(result.candidateId);
-    assert.equal(result.status,'proposed');
-    assert.equal((await post('/api/confirm',operator,{id:result.id})).status,403);
-    assert.equal((await post('/api/confirm',other,{id:result.id})).status,404);
-    assert.equal((await post('/api/reject',operator,{id:result.candidateId,reason:'Incorrect diagnostic evidence'})).status,403);
-    assert.equal((await post('/api/reject',other,{id:result.candidateId,reason:'Incorrect diagnostic evidence'})).status,404);
+    assert.equal(result.status, 'proposed');
+    assert.equal(
+      (await post('/api/confirm', operator, { id: result.id })).status,
+      403,
+    );
+    assert.equal(
+      (await post('/api/confirm', other, { id: result.id })).status,
+      404,
+    );
+    assert.equal(
+      (
+        await post('/api/reject', operator, {
+          id: result.candidateId,
+          reason: 'Incorrect diagnostic evidence',
+        })
+      ).status,
+      403,
+    );
+    assert.equal(
+      (
+        await post('/api/reject', other, {
+          id: result.candidateId,
+          reason: 'Incorrect diagnostic evidence',
+        })
+      ).status,
+      404,
+    );
     assert.equal(
       (
         await post('/api/approve', operator, {
@@ -114,19 +136,90 @@ test('HTTP sessions enforce reviewer identity, tenant boundaries, CSRF and logou
       })
     ).json();
     assert.equal(approved.reviewer, 'reviewer');
-    const confirmedState=await (await fetch(base+'/api/state',{headers:{Cookie:reviewer.cookie}})).json();
-    assert.equal(confirmedState.runs.find(r=>r.id===result.id).confirmedBy,'reviewer');
-    const pending=await (await post('/api/solve',operator,{text:'Invitation expired and the user cannot join the organization'})).json();
-    const rejection=await post('/api/reject',reviewer,{id:pending.candidateId,reason:'The diagnosis needs further customer investigation',reviewer:'forged'});
-    assert.equal(rejection.status,200);
-    assert.equal((await rejection.json()).reviewer,'reviewer');
-    assert.equal((await post('/api/correct',operator,{id:pending.id,source:'KB-102',note:'Customer confirmed the expired invitation'})).status,403);
-    assert.equal((await post('/api/correct',other,{id:pending.id,source:'KB-102',note:'Customer confirmed the expired invitation'})).status,404);
-    const corrected=await post('/api/correct',reviewer,{id:pending.id,source:'KB-102',note:'Customer confirmed the expired invitation',reviewer:'forged'});
-    assert.equal(corrected.status,200);
-    const correction=await corrected.json();assert.equal(correction.trace.at(-1).detail.reviewer,'reviewer');
-    const confirmation=await post('/api/confirm',reviewer,{id:pending.id,reviewer:'forged'});
-    assert.equal(confirmation.status,200);assert.equal((await confirmation.json()).confirmedBy,'reviewer');
+    const confirmedState = await (
+      await fetch(base + '/api/state', { headers: { Cookie: reviewer.cookie } })
+    ).json();
+    assert.equal(
+      confirmedState.runs.find((r) => r.id === result.id).confirmedBy,
+      'reviewer',
+    );
+    const pending = await (
+      await post('/api/solve', operator, {
+        text: 'Invitation expired and the user cannot join the organization',
+      })
+    ).json();
+    const rejection = await post('/api/reject', reviewer, {
+      id: pending.candidateId,
+      reason: 'The diagnosis needs further customer investigation',
+      reviewer: 'forged',
+    });
+    assert.equal(rejection.status, 200);
+    assert.equal((await rejection.json()).reviewer, 'reviewer');
+    assert.equal(
+      (
+        await post('/api/correct', operator, {
+          id: pending.id,
+          source: 'KB-102',
+          note: 'Customer confirmed the expired invitation',
+        })
+      ).status,
+      403,
+    );
+    assert.equal(
+      (
+        await post('/api/correct', other, {
+          id: pending.id,
+          source: 'KB-102',
+          note: 'Customer confirmed the expired invitation',
+        })
+      ).status,
+      404,
+    );
+    const corrected = await post('/api/correct', reviewer, {
+      id: pending.id,
+      source: 'KB-102',
+      note: 'Customer confirmed the expired invitation',
+      reviewer: 'forged',
+    });
+    assert.equal(corrected.status, 200);
+    const correction = await corrected.json();
+    assert.equal(correction.trace.at(-1).detail.reviewer, 'reviewer');
+    const confirmation = await post('/api/confirm', reviewer, {
+      id: pending.id,
+      reviewer: 'forged',
+    });
+    assert.equal(confirmation.status, 200);
+    assert.equal((await confirmation.json()).confirmedBy, 'reviewer');
+    const repeated = await (
+      await post('/api/solve', operator, {
+        text: 'Invitation expired and the user cannot join the organization',
+      })
+    ).json();
+    assert.equal(
+      (
+        await post('/api/reject-resolution', operator, {
+          id: repeated.id,
+          reason: 'Needs a separate diagnosis',
+        })
+      ).status,
+      403,
+    );
+    assert.equal(
+      (
+        await post('/api/reject-resolution', other, {
+          id: repeated.id,
+          reason: 'Needs a separate diagnosis',
+        })
+      ).status,
+      404,
+    );
+    const declined = await post('/api/reject-resolution', reviewer, {
+      id: repeated.id,
+      reason: 'Needs a separate diagnosis',
+      reviewer: 'forged',
+    });
+    assert.equal(declined.status, 200);
+    assert.equal((await declined.json()).reviewedBy, 'reviewer');
     const otherState = await (
       await fetch(base + '/api/state', { headers: { Cookie: other.cookie } })
     ).json();

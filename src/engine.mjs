@@ -164,10 +164,52 @@ export class Engine {
       }
       return output.value;
     };
+    let reviewedExamples = [];
+    if (shared) {
+      const approved = this.state.memories.filter(
+        (m) => m.observedProblem && !gate(m, ticket, this.now()),
+      );
+      if (approved.length) {
+        let matching = approved;
+        if (this.meko) {
+          const found = await this.meko.call('context_search', {
+            query: `Verified approved fix for reported problem: ${ticket.text} Product ${ticket.product}, version ${ticket.version}, tenant ${ticket.tenant}`,
+            agent_id: 'recallops',
+            conversation_id: conversation,
+            limit: 8,
+          });
+          const text = JSON.stringify(found);
+          matching = approved.filter((m) =>
+            text.includes(`RECALLOPS:${m.id}:${m.hash}`),
+          );
+        }
+        reviewedExamples = matching
+          .filter((m) =>
+            this.state.memories.some(
+              (current) =>
+                current.id === m.id &&
+                current.hash === m.hash &&
+                !gate(current, ticket, this.now()),
+            ),
+          )
+          .slice(-3)
+          .map((m) => ({
+            id: m.id,
+            problem: m.observedProblem,
+            issue: m.issue,
+            source: m.source,
+          }));
+        step('Memory steward', 'Recall reviewed examples before triage', {
+          backend: this.meko ? 'Meko' : 'offline fixture',
+          examples: reviewedExamples,
+        });
+      }
+    }
     const triage = await turn(
       'Triage',
       {
         ticket,
+        ...(reviewedExamples.length ? { reviewedExamples } : {}),
         shape: {
           issue:
             'one of webhook, invite, invoice, upload, timezone, stock, unknown',
@@ -200,9 +242,9 @@ export class Engine {
         // Remote text is never its own approval authority. It must reference an
         // immutable, locally approved evidence envelope and its exact digest.
         let returned = JSON.stringify(retrieval);
-        memories = this.state.memories.filter((m) =>
-          returned.includes(`RECALLOPS:${m.id}:${m.hash}`),
-        );
+        memories = this.state.memories
+          .filter((m) => m.tenant === ticket.tenant)
+          .filter((m) => returned.includes(`RECALLOPS:${m.id}:${m.hash}`));
         if (
           !memories.some(
             (m) => m.issue === triage.issue && !gate(m, ticket, this.now()),
@@ -219,11 +261,14 @@ export class Engine {
           });
           retrieval = { context: retrieval, focusedMemory: focused };
           returned = JSON.stringify(focused);
-          memories = this.state.memories.filter((m) =>
-            returned.includes(`RECALLOPS:${m.id}:${m.hash}`),
-          );
+          memories = this.state.memories
+            .filter((m) => m.tenant === ticket.tenant)
+            .filter((m) => returned.includes(`RECALLOPS:${m.id}:${m.hash}`));
         }
-      } else memories = [...this.state.memories, ...adversarial];
+      } else
+        memories = [...this.state.memories, ...adversarial].filter(
+          (m) => m.tenant === ticket.tenant,
+        );
       step('Memory steward', 'Search collective context', {
         backend: this.meko ? 'Meko' : 'offline fixture',
         response: retrieval,
@@ -237,7 +282,7 @@ export class Engine {
       (m) => !gate(m, ticket, this.now()) && m.issue === triage.issue,
     );
     const registryRejections = this.state.memories
-      .filter((m) => m.issue === triage.issue)
+      .filter((m) => m.tenant === ticket.tenant && m.issue === triage.issue)
       .map((m) => ({ id: m.id, reason: gate(m, ticket, this.now()) }))
       .filter((m) => m.reason);
     step('Memory steward', 'Validate evidence', {
@@ -248,7 +293,15 @@ export class Engine {
     const memory = eligible.at(-1);
     // Baseline and shared runs use the same authoritative source documents and
     // model. Only the specialist's context delivery differs.
-    const context = memory ? { memory } : { runbooks };
+    const context = memory
+      ? {
+          memory: {
+            source: memory.source,
+            steps: memory.steps,
+            observedProblem: memory.observedProblem,
+          },
+        }
+      : { runbooks };
     const book = runbooks.find(
       (b) =>
         ticket.product === 'StudioCloud' &&
@@ -287,6 +340,15 @@ export class Engine {
         ticket,
         proposal,
         authoritative: authoritative || null,
+        ...(memory?.observedProblem
+          ? {
+              reviewedPrecedent: {
+                problem: memory.observedProblem,
+                source: memory.source,
+                reviewer: memory.reviewer,
+              },
+            }
+          : {}),
         shape: {
           approved: 'boolean',
           reason: 'short evidence based explanation',
@@ -313,9 +375,14 @@ export class Engine {
       issue: triage.issue,
       shared,
       mode: this.meko ? 'live' : 'offline',
-      status: approved ? (this.model.separateAgents||ticket.id.startsWith('CUSTOM-')?'proposed':'resolved') : 'escalated',
+      status: approved
+        ? this.model.separateAgents || ticket.id.startsWith('CUSTOM-')
+          ? 'proposed'
+          : 'resolved'
+        : 'escalated',
       proposal,
-      reused: memory?.id || null,
+      retrievedMemory: memory?.id || null,
+      reused: approved ? memory?.id || null : null,
       conversation,
       trace,
       latencyMs: Math.round((performance.now() - started) * 100) / 100,
@@ -344,6 +411,7 @@ export class Engine {
         source: proposal.source,
         steps: proposal.steps,
         learnedFrom: ticket.id,
+        observedProblem: ticket.text,
         writer: 'Specialist',
         expiresAt: new Date(+this.now() + 30 * 86400000).toISOString(),
       };
@@ -424,7 +492,7 @@ export class Engine {
       await this.meko.call('memory_add', {
         agent_id: 'recallops',
         conversation_id: cid,
-        text: `Verified approved fix for ${next.issue} in StudioCloud version ${next.version}, tenant ${next.tenant}. Source ${next.source}. ${next.steps.join(' ')}\nRECALLOPS:${next.id}:${next.hash}\n${JSON.stringify(next)}`,
+        text: `Verified approved fix for ${next.issue} in StudioCloud version ${next.version}, tenant ${next.tenant}. Source ${next.source}. Observed problem: ${JSON.stringify(next.observedProblem || 'Legacy synthetic case')}. ${next.steps.join(' ')}\nRECALLOPS:${next.id}:${next.hash}\n${JSON.stringify(next)}`,
         metadata: { kind: 'verified-fix', tenant: next.tenant },
       });
     }
@@ -436,7 +504,16 @@ export class Engine {
       return {
         ...state,
         memories: state.memories.map((m) => (m.id === id ? next : m)),
-        runs:state.runs.map(run=>run.candidateId===id&&run.status==='proposed'?{...run,status:'resolved',confirmedBy:reviewer,confirmedAt:this.now().toISOString()}:run),
+        runs: state.runs.map((run) =>
+          run.candidateId === id && run.status === 'proposed'
+            ? {
+                ...run,
+                status: 'resolved',
+                confirmedBy: reviewer,
+                confirmedAt: this.now().toISOString(),
+              }
+            : run,
+        ),
       };
     });
     return next;
@@ -456,37 +533,190 @@ export class Engine {
     });
     return next;
   }
-  async confirmRun(id,reviewer){
-    if(typeof reviewer!=='string'||!reviewer.trim())throw new Error('Reviewer name required');
-    const run=this.state.runs.find(r=>r.id===id);
-    if(!run||run.status!=='proposed')throw new Error('Proposed resolution not found');
-    if(run.candidateId){await this.approve(run.candidateId,reviewer);return this.state.runs.find(r=>r.id===id);}
+  async confirmRun(id, reviewer) {
+    if (typeof reviewer !== 'string' || !reviewer.trim())
+      throw new Error('Reviewer name required');
+    const run = this.state.runs.find((r) => r.id === id);
+    if (!run || run.status !== 'proposed')
+      throw new Error('Proposed resolution not found');
+    if (run.candidateId) {
+      await this.approve(run.candidateId, reviewer);
+      return this.state.runs.find((r) => r.id === id);
+    }
     let confirmed;
-    await this.commit(state=>{
-      const current=state.runs.find(r=>r.id===id);if(!current||current.status!=='proposed')throw new Error('Resolution changed before confirmation');
-      const book=runbooks.find(b=>b.id===current.proposal.source&&b.issue===current.issue&&b.version===current.ticket.version);
-      if(!book||current.ticket.product!=='StudioCloud'||JSON.stringify(book.steps)!==JSON.stringify(current.proposal.steps))throw new Error('Resolution no longer matches current source');
-      if(current.reused){const memory=state.memories.find(m=>m.id===current.reused);if(!memory||gate(memory,current.ticket,this.now()))throw new Error('Reused learning is no longer eligible');}
-      confirmed={...current,status:'resolved',confirmedBy:reviewer,confirmedAt:this.now().toISOString()};return{...state,runs:state.runs.map(r=>r.id===id?confirmed:r)};
-    });return confirmed;
+    await this.commit((state) => {
+      const current = state.runs.find((r) => r.id === id);
+      if (!current || current.status !== 'proposed')
+        throw new Error('Resolution changed before confirmation');
+      const book = runbooks.find(
+        (b) =>
+          b.id === current.proposal.source &&
+          b.issue === current.issue &&
+          b.version === current.ticket.version,
+      );
+      if (
+        !book ||
+        current.ticket.product !== 'StudioCloud' ||
+        JSON.stringify(book.steps) !== JSON.stringify(current.proposal.steps)
+      )
+        throw new Error('Resolution no longer matches current source');
+      if (current.reused) {
+        const memory = state.memories.find((m) => m.id === current.reused);
+        if (!memory || gate(memory, current.ticket, this.now()))
+          throw new Error('Reused learning is no longer eligible');
+      }
+      confirmed = {
+        ...current,
+        status: 'resolved',
+        confirmedBy: reviewer,
+        confirmedAt: this.now().toISOString(),
+      };
+      return {
+        ...state,
+        runs: state.runs.map((r) => (r.id === id ? confirmed : r)),
+      };
+    });
+    return confirmed;
   }
-  async rejectCandidate(id,reviewer,reason){
-    if(typeof reviewer!=='string'||!reviewer.trim())throw new Error('Reviewer name required');
-    if(typeof reason!=='string'||reason.trim().length<5||reason.length>400)throw new Error('A review reason of 5–400 characters is required');
-    let rejected;await this.commit(state=>{const current=state.memories.find(m=>m.id===id);if(!current||current.status!=='pending')throw new Error('Pending learning not found');rejected={...current,status:'rejected',reviewer,reviewReason:reason.trim(),reviewedAt:this.now().toISOString()};return{...state,memories:state.memories.map(m=>m.id===id?rejected:m),runs:state.runs.map(r=>r.candidateId===id?{...r,status:'escalated',reviewReason:reason.trim()}:r)};});return rejected;
+  async rejectRun(id, reviewer, reason) {
+    if (typeof reviewer !== 'string' || !reviewer.trim())
+      throw new Error('Reviewer name required');
+    if (
+      typeof reason !== 'string' ||
+      reason.trim().length < 5 ||
+      reason.length > 400
+    )
+      throw new Error('A review reason of 5–400 characters is required');
+    const run = this.state.runs.find((r) => r.id === id);
+    if (!run || run.status !== 'proposed')
+      throw new Error('Proposed resolution not found');
+    if (run.candidateId) {
+      await this.rejectCandidate(run.candidateId, reviewer, reason);
+      return this.state.runs.find((r) => r.id === id);
+    }
+    let rejected;
+    await this.commit((state) => {
+      const current = state.runs.find((r) => r.id === id);
+      if (!current || current.status !== 'proposed')
+        throw new Error('Resolution changed before review');
+      rejected = {
+        ...current,
+        status: 'escalated',
+        reused: null,
+        reviewedBy: reviewer.trim(),
+        reviewReason: reason.trim(),
+        reviewedAt: this.now().toISOString(),
+      };
+      return {
+        ...state,
+        runs: state.runs.map((r) => (r.id === id ? rejected : r)),
+      };
+    });
+    return rejected;
   }
-  async correctRun(id,source,reviewer,note){
-    if(typeof reviewer!=='string'||!reviewer.trim())throw new Error('Reviewer name required');
-    if(typeof note!=='string'||note.trim().length<5||note.length>400)throw new Error('A correction reason of 5–400 characters is required');
+  async rejectCandidate(id, reviewer, reason) {
+    if (typeof reviewer !== 'string' || !reviewer.trim())
+      throw new Error('Reviewer name required');
+    if (
+      typeof reason !== 'string' ||
+      reason.trim().length < 5 ||
+      reason.length > 400
+    )
+      throw new Error('A review reason of 5–400 characters is required');
+    let rejected;
+    await this.commit((state) => {
+      const current = state.memories.find((m) => m.id === id);
+      if (!current || current.status !== 'pending')
+        throw new Error('Pending learning not found');
+      rejected = {
+        ...current,
+        status: 'rejected',
+        reviewer,
+        reviewReason: reason.trim(),
+        reviewedAt: this.now().toISOString(),
+      };
+      return {
+        ...state,
+        memories: state.memories.map((m) => (m.id === id ? rejected : m)),
+        runs: state.runs.map((r) =>
+          r.candidateId === id
+            ? { ...r, status: 'escalated', reviewReason: reason.trim() }
+            : r,
+        ),
+      };
+    });
+    return rejected;
+  }
+  async correctRun(id, source, reviewer, note) {
+    if (typeof reviewer !== 'string' || !reviewer.trim())
+      throw new Error('Reviewer name required');
+    if (typeof note !== 'string' || note.trim().length < 5 || note.length > 400)
+      throw new Error('A correction reason of 5–400 characters is required');
     let corrected;
-    await this.commit(state=>{
-      const current=state.runs.find(r=>r.id===id);
-      if(!current||!['proposed','escalated'].includes(current.status))throw new Error('Reviewable ticket not found');
-      const book=runbooks.find(b=>b.id===source&&b.version===current.ticket.version);
-      if(!book||current.ticket.product!=='StudioCloud')throw new Error('Correction requires a current supported source');
-      const candidate={id:randomUUID(),tenant:current.ticket.tenant,product:current.ticket.product,issue:book.issue,version:book.version,status:'pending',source:book.id,steps:[...book.steps],learnedFrom:current.ticket.id,writer:'Human reviewer',correctedBy:reviewer.trim(),correctionReason:note.trim(),expiresAt:new Date(+this.now()+30*86400000).toISOString()};
-      corrected={...current,status:'proposed',issue:book.issue,proposal:{source:book.id,steps:[...book.steps]},candidateId:candidate.id,reused:null,trace:[...current.trace,{at:this.now().toISOString(),agent:'Human reviewer',action:'Correct diagnosis',detail:{reviewer:reviewer.trim(),source:book.id,reason:note.trim()}}]};
-      return {...state,runs:state.runs.map(r=>r.id===id?corrected:r),memories:[...state.memories.map(m=>m.id===current.candidateId&&m.status==='pending'?{...m,status:'rejected',reviewer:reviewer.trim(),reviewReason:'Superseded by a reviewed correction'}:m),candidate]};
-    });return corrected;
+    await this.commit((state) => {
+      const current = state.runs.find((r) => r.id === id);
+      if (!current || !['proposed', 'escalated'].includes(current.status))
+        throw new Error('Reviewable ticket not found');
+      const book = runbooks.find(
+        (b) => b.id === source && b.version === current.ticket.version,
+      );
+      if (!book || current.ticket.product !== 'StudioCloud')
+        throw new Error('Correction requires a current supported source');
+      const candidate = {
+        id: randomUUID(),
+        tenant: current.ticket.tenant,
+        product: current.ticket.product,
+        issue: book.issue,
+        version: book.version,
+        status: 'pending',
+        source: book.id,
+        steps: [...book.steps],
+        learnedFrom: current.ticket.id,
+        observedProblem: current.ticket.text,
+        writer: 'Human reviewer',
+        correctedBy: reviewer.trim(),
+        correctionReason: note.trim(),
+        expiresAt: new Date(+this.now() + 30 * 86400000).toISOString(),
+      };
+      corrected = {
+        ...current,
+        status: 'proposed',
+        issue: book.issue,
+        proposal: { source: book.id, steps: [...book.steps] },
+        candidateId: candidate.id,
+        reused: null,
+        trace: [
+          ...current.trace,
+          {
+            at: this.now().toISOString(),
+            agent: 'Human reviewer',
+            action: 'Correct diagnosis',
+            detail: {
+              reviewer: reviewer.trim(),
+              source: book.id,
+              reason: note.trim(),
+            },
+          },
+        ],
+      };
+      return {
+        ...state,
+        runs: state.runs.map((r) => (r.id === id ? corrected : r)),
+        memories: [
+          ...state.memories.map((m) =>
+            m.id === current.candidateId && m.status === 'pending'
+              ? {
+                  ...m,
+                  status: 'rejected',
+                  reviewer: reviewer.trim(),
+                  reviewReason: 'Superseded by a reviewed correction',
+                }
+              : m,
+          ),
+          candidate,
+        ],
+      };
+    });
+    return corrected;
   }
 }

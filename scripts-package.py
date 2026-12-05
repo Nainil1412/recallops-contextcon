@@ -14,7 +14,7 @@ traces=json.loads((root/'results/traces.json').read_text())
 (evidence/'traces-redacted.json').write_text(json.dumps(redact(traces),indent=2))
 dest=root/'output/recallops-source.zip'
 allowed=['src','public','test','docs','evaluation','.github','output/evidence','output/pdf']
-files=[root/x for x in ['README.md','LICENSE','package.json','.env.example','.gitignore','.gitattributes','scripts-pitch.py','scripts-package.py','package-lock.json','requirements-local.txt','model-manifest.json']]
+files=[root/x for x in ['README.md','LICENSE','package.json','.env.example','.gitignore','.gitattributes','scripts-pitch.py','scripts-package.py','scripts-video.py','package-lock.json','requirements-local.txt','model-manifest.json']]
 for directory in allowed:files.extend(p for p in (root/directory).rglob('*') if p.is_file())
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
  for p in files:

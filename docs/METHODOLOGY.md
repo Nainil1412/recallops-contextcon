@@ -23,3 +23,11 @@ Raw rows include both arms, and the report contains a dataset digest. The report
 The dataset is small and authored with the runbooks. The rule-based triage recognizes a fixed vocabulary. It is not a held-out natural-language benchmark. Three agent stages do not establish independent-model collaboration. Tenant checks use fixture metadata; they do not establish security isolation. Production comparison should add unseen paraphrases, ambiguous issues, multilingual tickets, model-based reasoning, an optimized retrieval baseline, randomized arm order, repeated trials and confidence intervals.
 
 The free benchmark deliberately does not call a paid model to produce impressive token numbers. Remote model APIs are disabled in this free-only build.
+
+## Local AI extension (v0.2)
+
+`npm run benchmark:local` uses separate triage/specialist/reviewer workers and actual llama.cpp token usage. It creates separate Meko conversations and agent namespaces using one service credential. It compares the same 30 fixtures per arm at concurrency three, with fresh local approval registries. Baseline runs first, so model/cache/network ordering can confound results. A source-correct candidate is approved by an explicitly synthetic oracle reviewer to test reuse. This is a benchmark device, not human feedback or evidence of a completed customer remediation. Approval is outside task latency.
+
+`npm run evaluate:local` scores the development set; `npm run evaluate:local -- --holdout` scores the separate frozen authored set. Expected labels are withheld from agents. Correct proposals and escalations are evaluated before human confirmation. Earlier small-model failures remain in the evidence package. No real-user success rate or dollar savings are inferred.
+
+Approved memory examples retain the observed problem. In shared mode, Meko retrieves eligible examples before triage; only locally approved, current, same-tenant references are passed to the agent. Authority is rechecked after retrieval, so concurrent revocation prevents an example from being presented as reviewed. The specialist receives a compact source/problem/steps projection after the gate, while the full envelope remains in the audit registry.

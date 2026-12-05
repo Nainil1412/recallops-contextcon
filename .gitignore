@@ -4,3 +4,7 @@ node_modules/
 results/
 .tools/
 output/video/
+
+output/*.zip
+__pycache__/
+*.pyc

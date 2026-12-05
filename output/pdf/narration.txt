@@ -1,0 +1,25 @@
+Solve it once. Remember it together.. Verified collective memory for support teams. ContextCon / Agentic support / Nainil Oza
+
+A solved ticket should help the next agent. Fixes get trapped in conversations. Different agents repeat investigations or reuse advice that no longer applies. Support teams need memory with a source, a scope and a way to withdraw it.
+
+Resolve. Review. Reuse.. Triage identifies the issue. The specialist proposes source-backed steps. The reviewer checks the current runbook. A human approves the learning. Meko retrieves it for the next support run.
+
+Retrieved text cannot approve itself. A reusable fix must match the local approval registry, customer scope and product version. Expired and revoked memories are rejected. Every proposed step must match its authoritative source. Unsupported issues escalate.
+
+One context layer across resolution runs. Approved fixes: memory_add and context_search. Runbooks: searchable knowledge upload. Ticket exchanges: stored conversations and traces. Benchmark report: content-addressed artifact. Local AI: isolated workers and separate agent conversations. One Meko service credential; team promotion is future work.
+
+Show the evidence. 30 synthetic tickets per arm, same inputs and sources. Compare source adherence, memory reuse, context size and latency. Rules: bytes/4 context estimates, not model usage. Local AI: measured llama.cpp usage; zero paid model APIs. This is a fixture evaluation, not proof of production performance.
+
+Test the trust boundary. 10 complete passing rounds / 530 test executions. HTTP role + tenant + CSRF checks; proposed fixes require review. SQLite confirmation/rejection survives restart and backup. Human escalation corrections become reviewed learnings. DOM interaction tests; current Chrome walkthrough pending. Checks do not establish absence of bugs or model accuracy.
+
+Measure proposals, not promised outcomes. Frozen authored synthetic holdout: 19 / 20 correct. Incorrect positive proposals: 0; execution errors: 0. Expected labels are scorer-only; no paid model API. Every AI output requires human confirmation before resolution. This is not independent customer data or production accuracy.
+
+A reproducible comparison. Meko retrieval with deterministic agents Baseline: 30/30 source-correct; 0 memories reused. Shared: 30/30 source-correct; 22 memories reused. Input payload proxy: 25,348 vs 19,831 estimated tokens. Mean task latency: 10.78 s baseline / 16.10 s shared. Paid model calls: zero. Raw rows and limitations accompany the source.
+
+Less context. More retrieval time.. Historical rules-mode Meko comparison. The shared arm reduced the input payload proxy while adding network latency. These are not model-token or production-speed claims.
+
+A memory you can inspect and revoke. Resolve T-1001. Approve its proposed fix. Resolve T-1007 and inspect the reused evidence. Revoke the learning. Resolve T-1013 and inspect rejection. Run npm test and npm run benchmark to reproduce. All data is synthetic. No customer system is modified.
+
+Less repeated work. More accountable answers.. For small software support teams and internal help desks. Free prototype: local Node app plus Meko free allowance. Authenticated reviewers, SQLite transactions and free local AI. Next: independent user feedback and production isolation. No paid subscriptions or compute are provisioned.
+
+Recorded v0.1.2 dashboard. A real earlier Meko dashboard capture, shown for provenance. The current authenticated local-AI interface has not had a fresh Chrome walkthrough while browser control remains with the user.

@@ -12,7 +12,9 @@ export function createSqliteStore(filename) {
   const upsert = db.prepare(
     'INSERT INTO memories VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET tenant=excluded.tenant,payload=excluded.payload WHERE payload<>excluded.payload',
   );
-  const insert = db.prepare('INSERT INTO runs VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET tenant=excluded.tenant,payload=excluded.payload WHERE payload<>excluded.payload');
+  const insert = db.prepare(
+    'INSERT INTO runs VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET tenant=excluded.tenant,payload=excluded.payload WHERE payload<>excluded.payload',
+  );
   return {
     async load() {
       return {

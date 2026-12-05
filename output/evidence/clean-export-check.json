@@ -1,0 +1,8 @@
+{
+  "generatedAt": "2026-12-05T09:12:36.233Z",
+  "mode": "Offline rules, JSON store, extracted source ZIP",
+  "checks": [
+    "Source archive starts without npm install, model weights or Meko credentials",
+    "Custom proposal confirmation survives restart and is reused on another ticket"
+  ]
+}
