@@ -22,7 +22,9 @@
           tickets per arm. See the source, the memory gate and the decision
           behind each result.
         </p>
-        <p class="notice">
+        <label for="version">Recorded build</label
+        ><select id="version"></select>
+        <p id="recording-notice" class="notice">
           Recorded v0.1.2 rules-mode benchmark. This page does not run a live
           model or contact Meko. Approvals were simulated by the benchmark.
           Current local-AI development is documented separately in the
@@ -31,17 +33,34 @@
       </section>
       <section class="stats" aria-label="Measured comparison">
         <article>
-          <strong>22 / 24</strong
-          ><span>repeat tickets reused a verified fix</span>
+          <strong id="reuse-value">22 / 24</strong
+          ><span id="reuse-label">repeat tickets reused a verified fix</span>
         </article>
         <article>
-          <strong>21.8%</strong
-          ><span>less estimated input context, bytes ÷ 4</span>
+          <strong id="context-value">21.8%</strong
+          ><span id="context-label"
+            >less estimated input context, bytes ÷ 4</span
+          >
         </article>
         <article>
-          <strong>16.10 s</strong
-          ><span>shared mean latency; baseline 10.78 s</span>
+          <strong id="latency-value">16.10 s</strong
+          ><span id="latency-label">shared mean latency; baseline 10.78 s</span>
         </article>
+      </section>
+      <p id="quality-summary" class="notice"></p>
+      <section class="limits">
+        <h2>Current local AI: separately evaluated.</h2>
+        <p>
+          The frozen authored holdout scored 19/20 correct, with zero incorrect
+          positive proposals and one supported issue escalated. These are
+          synthetic cases, not independent customer data. Every AI proposal
+          requires human confirmation. The 55-test regression suite passed ten
+          rounds.
+        </p>
+        <a
+          href="https://github.com/Nainil1412/recallops-contextcon/blob/codex/contextcon-entry/docs/RESULTS.md"
+          >Inspect the model evaluation and its limits</a
+        >
       </section>
       <section class="explorer">
         <div>
@@ -68,7 +87,7 @@
             >
           </fieldset>
           <p id="ticket-text"></p>
-          <p class="notice">
+          <p id="measurement-notice" class="notice">
             Source adherence is measured on authored fixtures. It does not
             establish general support accuracy, actual LLM savings or production
             performance. Shared retrieval was slower in this run.
@@ -91,6 +110,7 @@
           customer-system action is executed.
         </p>
         <a
+          id="release-link"
           href="https://github.com/Nainil1412/recallops-contextcon/releases/tag/v0.1.2-contextcon"
           >Download the recorded benchmark release</a
         >
@@ -100,7 +120,7 @@
       Built by Nainil Oza · All tickets are synthetic · No paid model calls in
       this benchmark
     </footer>
-    <script src="data.js"></script>
-    <script src="app.js"></script>
+    <script src="data.js?v=c90fe509d8fd"></script>
+    <script src="app.js?v=17bdd0849dce"></script>
   </body>
 </html>

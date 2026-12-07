@@ -19,7 +19,7 @@ The raw rows and sanitized traces are in output/evidence. Account identifiers ar
 
 ## Version 0.2 technical checks
 
-The expanded suite passed ten full rounds of 55 tests (550 test executions). It covers authenticated operator/reviewer roles, tenant isolation, CSRF, isolated agent workers, transactional SQLite, restart/backup recovery, migration, proposed-resolution confirmation and rejection, and DOM-based interface behavior. DOM tests do not substitute for a Chrome walkthrough.
+The expanded suite passed ten full rounds of 58 tests (580 test executions). It covers authenticated operator/reviewer roles, tenant isolation, CSRF, isolated agent workers, transactional SQLite, restart/backup recovery, migration, proposed-resolution confirmation and rejection, and DOM-based interface behavior. DOM tests do not substitute for a Chrome walkthrough.
 
 A local HTTP/SQLite rules-mode load check completed 100 requests at concurrency 10 with zero failures and 100 persisted runs. Its p95 was 57.13 ms. This excludes model inference and Meko and is not a production capacity result.
 
@@ -32,3 +32,9 @@ The pinned Qwen 2.5 7B Q3_K_M model scored 22/24 correct on the development set,
 ## Frozen authored holdout
 
 With unchanged model weights, prompts and response schema, the separate 20-case synthetic holdout scored 19/20 correct: zero incorrect positive proposals, all eight negative cases correctly escalated, one supported upload case missed, and zero execution errors. Actual inference usage was 30,596 input and 392 output tokens. Configuration and dataset checksums are in `evaluation/frozen-configuration.json`. These are authored examples, not independent customer tickets. Development and holdout quality runs shared the local inference service; their latency rows include contention and are not a capacity benchmark.
+
+## Final acceptance policy and measured trade-off
+
+The last complete live measurement recorded 29/30 source-correct baseline proposals and 28/30 shared proposals, with no service errors. Raw outputs contained a callback-to-upload routing mistake in each arm. The final cross-family acceptance guard rejects both. Its result is verified by deterministic replay of all 60 recorded decisions and by an end-to-end engine regression test; it is not presented as a new live inference run. All original outputs and configuration hashes are preserved.
+
+Under the final acceptance policy, the same 60 recorded decisions yield 29/30 correct baseline proposals and 28/30 correct shared proposals, with zero incorrect accepted proposals. Shared memory supplies 18 correct reuses. Measured input tokens were 46,043 baseline and 41,096 shared (10.74% lower). Recorded mean latency at concurrency three was 64.41s baseline and 58.30s shared. Those timing measurements predate the final acceptance check and do not measure its overhead. Shared mode had one additional escalation; equal quality or real-world productivity is not claimed.

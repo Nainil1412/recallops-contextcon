@@ -96,13 +96,17 @@ header b {
   color: #53604d;
 }
 .pill {
+  display: inline-block;
+  max-width: 100%;
   font-size: 9px;
   letter-spacing: 1px;
   border: 1px solid #414b39;
   border-radius: 20px;
   padding: 7px 10px;
   color: #c5ddaf;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 .intro {
   display: flex;

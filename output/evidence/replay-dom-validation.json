@@ -1,0 +1,31 @@
+{
+  "checkedViews": 240,
+  "builds": [
+    {
+      "id": "local-v0.2",
+      "title": "Final acceptance guard · replay of measured local AI",
+      "policyReplay": true
+    },
+    {
+      "id": "measured-local",
+      "title": "Measured local AI · before final acceptance guard",
+      "policyReplay": false
+    },
+    {
+      "id": "initial-local",
+      "title": "Initial local-AI experiment · before relevance fix",
+      "policyReplay": false
+    },
+    {
+      "id": "rules-v0.1.2",
+      "title": "Rules v0.1.2 · historical Meko recording",
+      "policyReplay": false
+    }
+  ],
+  "checks": [
+    "Each ticket and arm renders a result or explicit service error",
+    "Escalated outcomes suppress proposed instructions",
+    "No undefined or NaN text"
+  ],
+  "method": "DOM integration check; not a new Chrome run"
+}

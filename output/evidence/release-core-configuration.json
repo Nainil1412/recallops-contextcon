@@ -1,0 +1,11 @@
+{
+  "scope": "Final released source; original live-measurement configurations are preserved separately. Final acceptance guard verified by regression and explicitly labelled recorded-decision replay.",
+  "sha256": {
+    "src/engine.mjs": "33512dcc49edc5fd866c2496613cb3a3bdbc2661808b5e7e9e837c0ca1d1ab13",
+    "src/local-model.mjs": "87f9ab7ce48a4c34599127b3b9eed6219414ca5f947ae4cd6af7ef847081f157",
+    "src/local-inference.py": "c767ac274b3e51839c84460b81728edc057e35bd4440ad6ccbfb0851e8b399a4",
+    "src/benchmark-local.mjs": "a4ea54953f7cd752d008ffefed8254309848fa1a071130bba9229cf39b99e043",
+    "src/replay-acceptance.mjs": "5070511d6cead6cd101b543e26703fb6435605f9ca1cad26c7eba7c4edca293f",
+    "model-manifest.json": "46efad5d508307647c1fc8c55666809437a0fe7d1773a65c5721957204bd3c86"
+  }
+}

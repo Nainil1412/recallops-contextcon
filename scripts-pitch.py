@@ -24,20 +24,20 @@ if report.exists():
  data=json.loads(report.read_text());a,b=data['summaries']
  pages.insert(6,('Measured results','A reproducible comparison',f"{data['mode']}\nBaseline: {a['correct']}/{a['tasks']} source-correct; {a['reused']} memories reused.\nShared: {b['correct']}/{b['tasks']} source-correct; {b['reused']} memories reused.\nInput payload proxy: {a['inputTokenEstimate']:,} vs {b['inputTokenEstimate']:,} estimated tokens.\nMean task latency: {a['latencyMs']/a['tasks']/1000:.2f} s baseline / {b['latencyMs']/b['tasks']/1000:.2f} s shared.\nPaid model calls: zero. Raw rows and limitations accompany the source."))
 pages.insert(7,('Measured trade-off','Less context. More retrieval time.', 'Historical rules-mode Meko comparison. The shared arm reduced the input payload proxy while adding network latency. These are not model-token or production-speed claims.'))
-pages.append(('Recorded workspace','Recorded v0.1.2 dashboard', 'A real earlier Meko dashboard capture, shown for provenance. The current authenticated local-AI interface has not had a fresh Chrome walkthrough while browser control remains with the user.'))
+pages.append(('Recorded workspace','Authenticated review workspace', 'Current Chrome capture using isolated authenticated rules fixtures. Operators propose; reviewers confirm, correct, reject and revoke. Model and Meko inference are measured separately in the recorded benchmark.'))
 validation=root/'results/ten-pass-validation-v0.2.json'
 if validation.exists():
  v=json.loads(validation.read_text());import re
  counts=[int(re.search(r'tests (\d+)',r['output']).group(1)) for r in v['rounds']]
- pages.insert(6,('Technical validation','Test the trust boundary',f"{len(counts)} complete passing rounds / {sum(counts)} test executions.\nHTTP role + tenant + CSRF checks; proposed fixes require review.\nSQLite confirmation/rejection survives restart and backup.\nHuman escalation corrections become reviewed learnings.\nDOM interaction tests; current Chrome walkthrough pending.\nChecks do not establish absence of bugs or model accuracy."))
+ pages.insert(6,('Technical validation','Test the trust boundary',f"{len(counts)} complete passing rounds / {sum(counts)} test executions.\nHTTP role + tenant + CSRF checks; proposed fixes require review.\nSQLite confirmation/rejection survives restart and backup.\nHuman escalation corrections become reviewed learnings.\nChrome workflow + 390px responsive checks passed in rules mode.\nChecks do not establish absence of bugs or model accuracy."))
 quality=root/'results/local-holdout.json'
 if quality.exists():
  q=json.loads(quality.read_text());v=q['summary']
  pages.insert(7,('Local AI evaluation','Measure proposals,\nnot promised outcomes',f"Frozen authored synthetic holdout: {v['correct']} / {v['tasks']} correct.\nIncorrect positive proposals: {v.get('incorrectPositiveProposals',v.get('falseResolutions',0))}; execution errors: {v['errors']}.\nExpected labels are scorer-only; no paid model API.\nEvery AI output requires human confirmation before resolution.\nThis is not independent customer data or production accuracy."))
-paired=root/'results/benchmark-local.json'
+paired=root/'results/benchmark-local-final-policy-analysis.json'
 if paired.exists():
- b=json.loads(paired.read_text());a,c=b['summaries']
- pages.insert(8,('Local AI + Meko','The paired comparison',f"Same 30 synthetic tasks per arm; concurrency {b['concurrency']}.\nCorrect proposals: {a['correctProposals']}/30 baseline; {c['correctProposals']}/30 shared.\nMeasured input tokens: {a['measuredInputTokens']:,} / {c['measuredInputTokens']:,}.\nShared verified reuses: {c['reused']}; errors: {a['errors']} / {c['errors']}.\nSynthetic oracle approvals; not real human feedback.\nRaw latency and limitations accompany the source."))
+ b=json.loads(paired.read_text());baseline_stats,shared_stats=b['summaries'];count=b['matchedTasksPerArm']
+ pages.insert(8,('Local AI + Meko','Measured calls. Replayed guard.',f"{baseline_stats['attemptedTasks']} authored tasks per arm; recorded concurrency 3.\nCorrect proposals: {baseline_stats['correctProposals']}/{baseline_stats['attemptedTasks']} baseline; {shared_stats['correctProposals']}/{shared_stats['attemptedTasks']} shared.\nMatched completions: {count}; measured input tokens {baseline_stats['matchedInputTokens']:,} / {shared_stats['matchedInputTokens']:,}.\nMatched mean latency: {baseline_stats['matchedMeanLatencyMs']/1000:.2f}s / {shared_stats['matchedMeanLatencyMs']/1000:.2f}s.\nCorrect shared reuses: {shared_stats['correctReusedProposals']}; task errors: {len(baseline_stats['taskErrors'])} / {len(shared_stats['taskErrors'])}.\nFinal guard replay; original measured timing retained."))
 (out/'narration.txt').write_text('\n\n'.join(title.replace('\n',' ')+'. '+body.replace('\n',' ') for _,title,body in pages))
 for i,(label,title,body) in enumerate(pages):
  c.setFillColor(HexColor('#101510'));c.rect(0,0,960,540,fill=1,stroke=0)
@@ -50,11 +50,11 @@ for i,(label,title,body) in enumerate(pages):
  for paragraph in body.split('\n'):
   for line in simpleSplit(paragraph,'Helvetica',17,820):c.drawString(58,y,line);y-=27
  if label=='Recorded workspace':
-  image=root/'output/evidence/02-reuse.png'
+  image=root/'output/evidence/07-authenticated-review-workspace.jpg'
   if image.exists():
    c.setFillColor(HexColor('#101510'));c.rect(0,70,960,405,fill=1,stroke=0)
    c.drawImage(str(image),28,70,width=904,height=405,preserveAspectRatio=True,anchor='c',mask='auto')
-   c.setFillColor(HexColor('#afbea4'));c.setFont('Helvetica',12);c.drawString(58,56,'Recorded v0.1.2 rules-mode UI; current local-AI workflow is demonstrated by tests and recorded traces.')
+   c.setFillColor(HexColor('#afbea4'));c.setFont('Helvetica',12);c.drawString(58,56,'Current authenticated rules fixture UI. Local-model quality and live Meko results are reported separately.')
  if label=='The workflow':
   labels=['Triage','Meko context','Specialist','Reviewer','Human approval']
   for j,text in enumerate(labels):

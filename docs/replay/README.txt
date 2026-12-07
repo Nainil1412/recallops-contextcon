@@ -1,7 +1,9 @@
 RecallOps recorded evidence replay
 
-Open index.html in a browser. No server, account, API key or dependency install is needed. The page reads bundled JavaScript data and makes no network API calls. The source and release links require internet.
+Open index.html in a browser. No server, account, API key or dependency install is needed. The page reads bundled JavaScript data and makes no model or Meko API calls. Source and release links require internet.
 
-This replays the v0.1.2 deterministic-stage Meko benchmark: 30 synthetic tickets per arm, with synthetic approvals. It is not a live AI demonstration. Model-development evaluation is reported separately in the source repository. The recorded shared arm was slower than baseline; context reduction is a byte-based estimate, not measured model tokens.
+Select a recorded build. The current local-AI build contains actual Qwen inference and Meko retrieval records, with measured local-model tokens. The initial local-AI experiment is preserved separately to show the relevance defect found and corrected. Historical v0.1.2 records use deterministic stages and byte-based token estimates. The versions are not pooled.
 
-Choose T-1007 and switch between Full-context baseline and Shared Meko memory to see the same ticket and its actual recorded decision traces.
+Approvals in the paired benchmark were simulated by a ground-truth oracle reviewer. They are not real-user feedback or proof of executed customer remediation. Quality uses all attempted tickets. Token and latency comparisons use the same matched completed tickets in both arms, retaining service errors separately.
+
+Choose T-1007 and switch between Full-context baseline and Shared Meko memory to inspect the same input and its recorded decisions.

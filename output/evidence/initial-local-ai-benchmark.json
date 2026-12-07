@@ -1,0 +1,924 @@
+{
+  "generatedAt": "2026-12-05T09:38:26.147Z",
+  "mode": "Real Meko retrieval with local AI workers",
+  "concurrency": 3,
+  "datasetHash": "587f0170782c50dbc68bc75b43ee242d081be3f88b4b8580bd05010ce4fcc110",
+  "method": "Same 30 authored synthetic tickets and authoritative sources per arm. Separate fresh local approval registries. Baseline runs first; order is not randomized. Actual llama.cpp token usage. Correct proposals are scored before confirmation. Shared-arm approvals use a synthetic ground-truth oracle reviewer, not a human. Reuse totals include only source-correct proposals with accepted memory; rejected contexts are not successful reuse. No customer action is executed. No paid model API calls.",
+  "summaries": [
+    {
+      "arm": "baseline",
+      "tasks": 30,
+      "correctProposals": 28,
+      "errors": 1,
+      "reused": 0,
+      "memoryContextUsed": 0,
+      "measuredInputTokens": 44512,
+      "measuredOutputTokens": 613,
+      "sumTaskLatencyMs": 1816301.67
+    },
+    {
+      "arm": "shared",
+      "tasks": 30,
+      "correctProposals": 27,
+      "errors": 0,
+      "reused": 18,
+      "memoryContextUsed": 19,
+      "measuredInputTokens": 41183,
+      "measuredOutputTokens": 629,
+      "sumTaskLatencyMs": 1736898.5
+    }
+  ],
+  "rows": [
+    {
+      "ticket": "T-1002",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1520,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 68303.15,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1003",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1540,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 72778.59,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1001",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1540,
+        "output_tokens": 22,
+        "estimated": false
+      },
+      "latencyMs": 77834.37,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1004",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1525,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 56271.5,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1006",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1529,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 59313.17,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1005",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1539,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 63770.53,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1009",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1552,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 53260.82,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1007",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1543,
+        "output_tokens": 22,
+        "estimated": false
+      },
+      "latencyMs": 56416.21,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1008",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1529,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 60341.76,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1010",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1534,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 62508.41,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1012",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1529,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 66479.15,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1011",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1539,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 71506.37,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1014",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1526,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 59181.06,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1015",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1546,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 63681.24,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1013",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1537,
+        "output_tokens": 22,
+        "estimated": false
+      },
+      "latencyMs": 69344.31,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1017",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1545,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 60088.69,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1018",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1529,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 63685.28,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1016",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1528,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 67688.55,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1019",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1540,
+        "output_tokens": 22,
+        "estimated": false
+      },
+      "latencyMs": 59703.39,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1021",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1537,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 65466.89,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1020",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1526,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 70691.47,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1023",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1542,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 57924.51,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1024",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1532,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 62635.6,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1022",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1531,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 66644.42,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1026",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1526,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 60894.74,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1025",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": false,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1531,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 63253.17,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1027",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1543,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 66932.84,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1028",
+      "shared": false,
+      "correctProposal": false,
+      "error": "Meko conversation_add_message reported a source error"
+    },
+    {
+      "ticket": "T-1030",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1532,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 43266.43,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1029",
+      "shared": false,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1542,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 46435.05,
+      "traceSteps": 5
+    },
+    {
+      "ticket": "T-1003",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1540,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 51032.95,
+      "traceSteps": 6
+    },
+    {
+      "ticket": "T-1002",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1520,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 55899.1,
+      "traceSteps": 6
+    },
+    {
+      "ticket": "T-1001",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1540,
+        "output_tokens": 22,
+        "estimated": false
+      },
+      "latencyMs": 60619.61,
+      "traceSteps": 6
+    },
+    {
+      "ticket": "T-1004",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1525,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 60191.92,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1006",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1529,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 63823.06,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1005",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1539,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 67906.33,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1008",
+      "shared": true,
+      "statusBeforeHumanReview": "escalated",
+      "correctProposal": false,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1559,
+        "output_tokens": 16,
+        "estimated": false
+      },
+      "latencyMs": 49436.62,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1007",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1204,
+        "output_tokens": 22,
+        "estimated": false
+      },
+      "latencyMs": 52457.12,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1009",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1282,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 58740.16,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1012",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1256,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 46239.1,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1011",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1268,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 50753.69,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1010",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1249,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 54152.71,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1014",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1526,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 54235.2,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1013",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1198,
+        "output_tokens": 22,
+        "estimated": false
+      },
+      "latencyMs": 58911.31,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1015",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1276,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 64138.41,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1017",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1274,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 55397.73,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1016",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1243,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 59091.83,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1018",
+      "shared": true,
+      "statusBeforeHumanReview": "escalated",
+      "correctProposal": false,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1597,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 61720.02,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1021",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1267,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 62537.43,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1020",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1719,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 65895.06,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1019",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1275,
+        "output_tokens": 22,
+        "estimated": false
+      },
+      "latencyMs": 71166.08,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1022",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1246,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 52758.9,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1023",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1271,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 58601.46,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1024",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1259,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 63641.33,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1026",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": false,
+      "retrievedMemory": false,
+      "usage": {
+        "input_tokens": 1720,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 56402,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1025",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": false,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1184,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 61821.44,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1027",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1273,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 66517.5,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1029",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1271,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 47213.04,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1030",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1259,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 51034.36,
+      "traceSteps": 7
+    },
+    {
+      "ticket": "T-1028",
+      "shared": true,
+      "statusBeforeHumanReview": "proposed",
+      "correctProposal": true,
+      "reused": true,
+      "retrievedMemory": true,
+      "usage": {
+        "input_tokens": 1314,
+        "output_tokens": 21,
+        "estimated": false
+      },
+      "latencyMs": 54563.03,
+      "traceSteps": 7
+    }
+  ]
+}

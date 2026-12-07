@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-06T09:32:31.464096+00:00",
+  "sha256": {
+    "src/engine.mjs": "757f40aa29edadb954f92f782f9a6251809f67613a4eb6e6a42651694cef54f0",
+    "src/local-model.mjs": "87f9ab7ce48a4c34599127b3b9eed6219414ca5f947ae4cd6af7ef847081f157",
+    "src/local-inference.py": "c767ac274b3e51839c84460b81728edc057e35bd4440ad6ccbfb0851e8b399a4",
+    "src/benchmark-local.mjs": "a4ea54953f7cd752d008ffefed8254309848fa1a071130bba9229cf39b99e043",
+    "src/fixtures.mjs": "b98eaebc9a4a344a3081fbf97e62a5ae35bba196e1f98af2a045a69a669bcb0d",
+    "model-manifest.json": "46efad5d508307647c1fc8c55666809437a0fe7d1773a65c5721957204bd3c86"
+  }
+}

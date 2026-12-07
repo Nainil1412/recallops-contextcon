@@ -10,9 +10,11 @@ One context layer across resolution runs. Approved fixes: memory_add and context
 
 Show the evidence. 30 synthetic tickets per arm, same inputs and sources. Compare source adherence, memory reuse, context size and latency. Rules: bytes/4 context estimates, not model usage. Local AI: measured llama.cpp usage; zero paid model APIs. This is a fixture evaluation, not proof of production performance.
 
-Test the trust boundary. 10 complete passing rounds / 530 test executions. HTTP role + tenant + CSRF checks; proposed fixes require review. SQLite confirmation/rejection survives restart and backup. Human escalation corrections become reviewed learnings. DOM interaction tests; current Chrome walkthrough pending. Checks do not establish absence of bugs or model accuracy.
+Test the trust boundary. 10 complete passing rounds / 580 test executions. HTTP role + tenant + CSRF checks; proposed fixes require review. SQLite confirmation/rejection survives restart and backup. Human escalation corrections become reviewed learnings. Chrome workflow + 390px responsive checks passed in rules mode. Checks do not establish absence of bugs or model accuracy.
 
 Measure proposals, not promised outcomes. Frozen authored synthetic holdout: 19 / 20 correct. Incorrect positive proposals: 0; execution errors: 0. Expected labels are scorer-only; no paid model API. Every AI output requires human confirmation before resolution. This is not independent customer data or production accuracy.
+
+Measured calls. Replayed guard.. 30 authored tasks per arm; recorded concurrency 3. Correct proposals: 29/30 baseline; 28/30 shared. Matched completions: 30; measured input tokens 46,043 / 41,096. Matched mean latency: 64.41s / 58.30s. Correct shared reuses: 18; task errors: 0 / 0. Final guard replay; original measured timing retained.
 
 A reproducible comparison. Meko retrieval with deterministic agents Baseline: 30/30 source-correct; 0 memories reused. Shared: 30/30 source-correct; 22 memories reused. Input payload proxy: 25,348 vs 19,831 estimated tokens. Mean task latency: 10.78 s baseline / 16.10 s shared. Paid model calls: zero. Raw rows and limitations accompany the source.
 
@@ -22,4 +24,4 @@ A memory you can inspect and revoke. Resolve T-1001. Approve its proposed fix. R
 
 Less repeated work. More accountable answers.. For small software support teams and internal help desks. Free prototype: local Node app plus Meko free allowance. Authenticated reviewers, SQLite transactions and free local AI. Next: independent user feedback and production isolation. No paid subscriptions or compute are provisioned.
 
-Recorded v0.1.2 dashboard. A real earlier Meko dashboard capture, shown for provenance. The current authenticated local-AI interface has not had a fresh Chrome walkthrough while browser control remains with the user.
+Authenticated review workspace. Current Chrome capture using isolated authenticated rules fixtures. Operators propose; reviewers confirm, correct, reject and revoke. Model and Meko inference are measured separately in the recorded benchmark.

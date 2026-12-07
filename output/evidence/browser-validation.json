@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-05T09:28:24.158837+00:00",
+  "environment": "Chrome, isolated authenticated offline rules fixture, SQLite, synthetic QA accounts; no real account data or model inference during UI checks",
+  "checks": [
+    "Signed-out evidence hidden",
+    "Operator login succeeds",
+    "Custom ticket remains proposed",
+    "Operator cannot see approval controls",
+    "Sign-out clears private evidence",
+    "Reviewer sees confirmation, rejection and correction controls",
+    "Confirmation approves learning and resolves run",
+    "Related custom ticket proposes a memory reuse",
+    "Human rejection removes accepted reuse without revoking the shared learning",
+    "Correction records reviewer identity and evidence",
+    "Corrected proposal can be confirmed",
+    "Revocation excludes both reviewed memories from later reuse",
+    "Unsupported issue escalates without instruction list",
+    "Injected HTML remains literal text; zero injected DOM elements and no alert",
+    "Reload preserves confirmed and revoked state",
+    "Mobile 390px overflow fixed: content width equals viewport width",
+    "No application-origin console errors; unrelated Grammarly extension errors excluded",
+    "Public replay opens without account and switches T-1007 to actual shared-memory trace",
+    "Public replay has no horizontal overflow at 390px"
+  ],
+  "publicReplay": "https://nainil1412.github.io/recallops-contextcon/replay/",
+  "hackerEarthObservedStatus": "Published v0.1.2, last updated Dec 5 2026 01:28 AM IST; current release update not yet applied"
+}

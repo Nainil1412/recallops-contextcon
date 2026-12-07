@@ -29,7 +29,7 @@ try {
               const correct =
                 run.status === 'proposed' &&
                 run.proposal.source === answers[ticket.id];
-              rows.push({
+              const row = {
                 ticket: ticket.id,
                 shared,
                 statusBeforeHumanReview: run.status,
@@ -39,13 +39,19 @@ try {
                 usage: run.usage,
                 latencyMs: run.latencyMs,
                 traceSteps: run.trace.length,
-              });
+              };
+              rows.push(row);
               traces.push(run);
-              if (run.candidateId && correct)
-                await engine.confirmRun(
-                  run.id,
-                  'synthetic benchmark oracle reviewer',
-                );
+              if (run.candidateId && correct) {
+                try {
+                  await engine.confirmRun(
+                    run.id,
+                    'synthetic benchmark oracle reviewer',
+                  );
+                } catch (error) {
+                  row.approvalError = error.message;
+                }
+              }
               console.log(
                 `${shared ? 'shared' : 'baseline'} ${ticket.id} ${correct ? 'CORRECT PROPOSAL' : 'INCORRECT OR ESCALATED'} ${run.reused ? 'REUSED' : ''}`,
               );
@@ -78,6 +84,7 @@ const summaries = [false, true].map((shared) => {
     tasks: arm.length,
     correctProposals: arm.filter((r) => r.correctProposal).length,
     errors: arm.filter((r) => r.error).length,
+    approvalErrors: arm.filter((r) => r.approvalError).length,
     reused: arm.filter((r) => r.reused && r.correctProposal).length,
     memoryContextUsed: arm.filter((r) => r.retrievedMemory).length,
     measuredInputTokens: arm.reduce(

@@ -13,6 +13,9 @@ const code = await readFile(
 );
 async function render(role) {
   const { window } = parseHTML(html);
+  window.document.getElementById('custom-ticket').value =
+    'private customer draft';
+  window.document.getElementById('reviewer').value = 'private reviewer';
   const principal = role ? { username: role, role } : null;
   const calls = [];
   const state = {
@@ -105,4 +108,6 @@ test('signed-out workspace hides and clears private evidence', async () => {
   assert.equal(document.getElementById('login-panel').hidden, false);
   assert.equal(document.getElementById('decision').textContent, '');
   assert.ok(document.body.classList.contains('signed-out'));
+  assert.equal(document.getElementById('custom-ticket').value, '');
+  assert.equal(document.getElementById('reviewer').value, '');
 });

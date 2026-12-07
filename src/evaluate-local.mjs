@@ -1,19 +1,37 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { Engine, digest } from './engine.mjs';
+import { Engine, Model, digest } from './engine.mjs';
 import { AgentTeam } from './agent-team.mjs';
-const heldout = process.argv.includes('--holdout');
-const reportName = heldout ? 'local-holdout' : 'local-evaluation';
+const contextHoldout = process.argv.includes('--context-holdout');
+const heldout = process.argv.includes('--holdout') || contextHoldout;
+const reportName = contextHoldout
+  ? 'local-context-holdout'
+  : heldout
+    ? 'local-holdout'
+    : 'local-evaluation';
 const cases = JSON.parse(
   await readFile(
     new URL(
-      heldout ? '../evaluation/holdout.json' : '../evaluation/cases.json',
+      contextHoldout
+        ? '../evaluation/context-holdout.json'
+        : heldout
+          ? '../evaluation/holdout.json'
+          : '../evaluation/cases.json',
       import.meta.url,
     ),
     'utf8',
   ),
 );
 const team = new AgentTeam();
-const engine = new Engine({ state: { memories: [], runs: [] }, model: team });
+const state = { memories: [], runs: [] };
+if (contextHoldout) {
+  const { tickets } = await import('./fixtures.mjs');
+  const seed = new Engine({ state, model: new Model() });
+  for (const ticket of tickets.slice(0, 6)) {
+    const run = await seed.solve({ ...ticket, tenant: 'evaluation' });
+    await seed.approve(run.candidateId, 'synthetic context-test oracle');
+  }
+}
+const engine = new Engine({ state, model: team });
 const rows = [];
 await mkdir(new URL('../results/', import.meta.url), { recursive: true });
 try {
@@ -29,7 +47,7 @@ try {
           tenant: 'evaluation',
           language: 'en',
         },
-        { shared: false },
+        { shared: contextHoldout },
       );
       const predicted = ['resolved', 'proposed'].includes(run.status)
         ? run.proposal.source

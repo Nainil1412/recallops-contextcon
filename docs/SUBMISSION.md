@@ -1,25 +1,37 @@
-# RecallOps - Verified collective memory for support teams
+# RecallOps — Verified Collective Memory for Support Teams
 
 ## Theme
 
-Agentic support: Never Solve It Twice.
+Challenge 2: Never Solve It Twice.
 
 ## Description
 
-RecallOps helps support teams carry a verified fix from one resolution to the next. Triage, specialist and reviewer stages share context through Meko. A human approves a candidate learning before it becomes reusable. Every reuse checks tenant, product version, expiry and revocation, and the dashboard exposes the source and decision trace.
+RecallOps carries a reviewed support fix between independent agent runs through Meko. Triage, specialist and reviewer workers use separate Meko agent conversations with one service credential. A signed-in reviewer confirms, corrects or rejects a proposed resolution before its learning becomes reusable. The evidence gate checks tenant, product, version, expiry, integrity and revocation. A relevance guard excludes unrelated approved examples before triage; unknown wording receives only an exact reviewed precedent.
 
-The demonstration uses 30 synthetic support tickets across six recurring issue types. Resolve a signature-verification problem, approve the learning, then watch another run retrieve it for a differently worded ticket. Revoke the memory and the next run rejects it. Unknown or unsupported issues escalate instead of inventing instructions.
+Meko stores searchable runbooks, approved fix envelopes, ticket exchanges, measured local-model usage and benchmark artifacts. SQLite preserves review outcomes and audit history across restarts. The dashboard exposes canonical source steps and decision traces. No customer-system changes are executed.
 
-Meko stores approved memories, ticket conversations, searchable runbooks and the benchmark report artifact. A local evidence registry prevents retrieved text from claiming its own approval. The default offline demonstration uses deterministic rules. Optional local AI uses three isolated worker agents, measured local inference tokens and mandatory human confirmation. No paid model calls are configured. Benchmarks distinguish measured latency and reuse from estimated context size; no provider token or cost saving is claimed.
+The free local Qwen model scored 22/24 on authored development cases and 19/20 on a separate frozen authored holdout, with no incorrect positive proposals in either run. A fresh 12-case approved-memory robustness set scored 11/12, with all negative cases correctly escalated. Supported cases were missed. These are synthetic evaluations, not independent customer accuracy or real-user productivity claims.
 
-## Instructions to run
+The initial 30-task-per-arm local-AI comparison exposed unrelated-memory interference. Its raw results are preserved. The measured comparison and a clearly labelled replay of the final acceptance guard accompany the release. The last guard adds no model calls; recorded token and latency values are retained, not re-measured. A synthetic oracle supplies benchmark approvals; this is not real-user feedback.
 
-Install Node.js 24 or newer. Extract the source archive, copy .env.example to .env and run npm start. Open http://127.0.0.1:4317. No dependency installation is needed. Offline fixtures work without an account. For live mode, configure your own free Meko key and default datapack ID, run npm run doctor, then node --env-file-if-exists=.env src/setup.mjs, then npm run setup:accounts before restarting npm start. Run npm ci before npm test. Run npm run benchmark for the rules-only paired comparison. For authenticated review and SQLite, run npm run setup:accounts. Optional local AI: npm run setup:local, then npm run local:model in another terminal.
+The current suite passed 58 tests across ten rounds (580 test executions). Chrome checks cover authenticated roles, review, correction, rejection, reuse, revocation, literal rendering of injected HTML, and mobile layout. The public replay distinguishes actual local-AI recordings from historical rules-mode evidence.
 
-## Demonstration sequence
+## Run instructions
 
-T-1001 -> inspect pending learning -> enter reviewer name -> approve -> T-1007 -> inspect reused memory and Meko trace -> revoke -> T-1013 -> inspect rejection.
+Use Node.js 24 or newer. Extract recallops-source.zip and open the recallops folder. Copy .env.example to .env, run npm start, and open http://127.0.0.1:4317 for the explicitly labelled offline rules fixture. This quick-start requires no account or JavaScript package installation.
 
-## Honest scope
+For live Meko, configure your own free Meko key and default datapack ID in the private .env file. Run npm run doctor, node --env-file-if-exists=.env src/setup.mjs, and npm run setup:accounts. Generated operator/reviewer passwords are stored privately in .data/credentials.json. Do not publish that file.
 
-This is a bounded support prototype. No actual customer changes occur, no independent-user knowledge promotion is claimed, and no paid infrastructure is provisioned. Authenticated local operator/reviewer roles and SQLite persistence are implemented. Public production deployment still needs hardened identity, separate production datapacks and broader model evaluation.
+For local AI, install Python 3.12 and run npm run setup:local. This downloads approximately 3.8 GB of free, checksum-pinned model weights and installs pinned inference dependencies. Run npm run local:model in one terminal, then npm start in another. Model files are not included in the archive. The current machine uses Apple Metal; other machines need compatible llama.cpp support and sufficient memory.
+
+Run npm ci before npm test or npm run test:ten. Run npm run benchmark for the historical rules comparison or npm run benchmark:local for local AI. Free Meko quotas apply. No paid model API, subscription or cloud compute is provisioned.
+
+## Demo
+
+Public recorded walkthrough: https://nainil1412.github.io/recallops-contextcon/replay/
+
+Operator proposes a synthetic ticket; reviewer inspects its source and confirms or corrects the diagnosis. A later run recalls the approved learning. The reviewer may decline a particular reused proposal without revoking a generally useful memory, or revoke the memory globally. Unsupported cases escalate.
+
+## Remaining scope beyond the contest prototype
+
+Independent support-practitioner feedback has not been collected. Public production deployment would require hardened identity, separated production context infrastructure and broader evaluation. Test results do not establish absence of bugs or guarantee a prize.

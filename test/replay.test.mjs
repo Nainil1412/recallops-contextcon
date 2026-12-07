@@ -31,11 +31,11 @@ test('recorded replay compares the same ticket and exposes actual sanitized trac
   );
   assert.match(
     window.document.getElementById('result').textContent,
-    /VERIFIED MEMORY REUSED/,
+    /VERIFIED MEMORY REUSED|REVIEWED MEMORY USED/,
   );
   assert.ok(window.document.querySelectorAll('#result details').length >= 5);
   assert.match(
     window.document.body.textContent,
-    /Recorded v0.1.2 rules-mode benchmark/,
+    /Recorded v0.1.2 rules-mode benchmark|Final acceptance guard replayed/,
   );
 });

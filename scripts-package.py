@@ -3,15 +3,10 @@ import json, shutil, zipfile
 
 root=Path(__file__).parent
 evidence=root/'output/evidence';evidence.mkdir(parents=True,exist_ok=True)
-report=json.loads((root/'results/benchmark.json').read_text())
-(evidence/'benchmark.json').write_text(json.dumps(report,indent=2))
-private={'user_id','meko_datapack_id','datapack_id','conversation_id','conversation','session_id','run_id','message_id'}
-def redact(value):
- if isinstance(value,dict):return {k:redact(v) for k,v in value.items() if k not in private}
- if isinstance(value,list):return [redact(v) for v in value]
- return value
-traces=json.loads((root/'results/traces.json').read_text())
-(evidence/'traces-redacted.json').write_text(json.dumps(redact(traces),indent=2))
+# Historical evidence is already sanitized and versioned in the repository.
+# Do not replace it with less-sanitized raw account responses.
+assert (evidence/'benchmark.json').exists()
+assert (evidence/'traces-redacted.json').exists()
 dest=root/'output/recallops-source.zip'
 allowed=['src','public','test','docs','evaluation','.github','output/evidence','output/pdf']
 files=[root/x for x in ['README.md','LICENSE','package.json','.env.example','.gitignore','.gitattributes','scripts-pitch.py','scripts-package.py','scripts-video.py','package-lock.json','requirements-local.txt','model-manifest.json']]

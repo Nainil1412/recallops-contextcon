@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-07T10:27:38.316491+00:00",
+  "checks": [
+    "Extracted final source archive passed HTTP fixture tests without npm install or private credentials",
+    "No configured private API keys or tokens in publication inputs",
+    "No databases, model weights or node_modules in source ZIP",
+    "Video is 280.68 seconds with audible non-clipped narration",
+    "Fourteen presentation pages rendered and visually inspected",
+    "All 240 recorded replay views passed DOM checks"
+  ],
+  "limits": [
+    "No current browser control; HackerEarth update not applied",
+    "Final acceptance guard is replayed over measured model outputs, not falsely labelled as a new live run"
+  ]
+}

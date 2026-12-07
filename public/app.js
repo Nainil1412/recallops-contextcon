@@ -22,6 +22,12 @@ async function refresh() {
     $('memories').replaceChildren();
     $('runs').replaceChildren();
     $('ticket').replaceChildren();
+    $('custom-ticket').value = '';
+    $('reviewer').value = '';
+    $('reviewer').readOnly = false;
+    for (const id of ['resolved', 'reused', 'approved'])
+      $(id).textContent = '0';
+    $('notice').textContent = '';
     selected = undefined;
     return;
   }
@@ -56,15 +62,17 @@ async function action(path, body) {
         ? 'Fix approved. Another ticket can now reuse this learning.'
         : path === '/api/revoke'
           ? 'Memory revoked. Future resolutions will reject it.'
-          : path === '/api/reject' || path === '/api/reject-resolution'
-            ? 'Learning rejected. The ticket requires further review.'
-            : path === '/api/confirm'
-              ? 'Resolution confirmed by the reviewer.'
-              : path === '/api/correct'
-                ? 'Correction recorded. Inspect the learning before approving it for reuse.'
-                : data.status === 'proposed'
-                  ? 'Proposal ready. A reviewer must confirm the resolution.'
-                  : 'Review complete. Follow the evidence below.';
+          : path === '/api/reject-resolution'
+            ? 'Proposal escalated for further human review.'
+            : path === '/api/reject'
+              ? 'Learning rejected. The ticket requires further review.'
+              : path === '/api/confirm'
+                ? 'Resolution confirmed by the reviewer.'
+                : path === '/api/correct'
+                  ? 'Correction recorded. Inspect the learning before approving it for reuse.'
+                  : data.status === 'proposed'
+                    ? 'Proposal ready. A reviewer must confirm the resolution.'
+                    : 'Review complete. Follow the evidence below.';
   } catch (e) {
     $('notice').textContent = e.message;
   } finally {
@@ -231,6 +239,12 @@ function renderDecision() {
     form.append(node('h3', 'Correct the diagnosis'));
     const source = node('select');
     source.setAttribute('aria-label', 'Correct source');
+    const placeholder = node(
+      'option',
+      'Choose the current authoritative source',
+    );
+    placeholder.value = '';
+    source.append(placeholder);
     for (const book of state.sources) {
       const option = node('option', `${book.id} · ${book.title}`);
       option.value = book.id;

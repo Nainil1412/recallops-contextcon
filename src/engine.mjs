@@ -42,6 +42,18 @@ export function classify(text) {
   };
   return symptoms[matches[0]].test(text) ? matches[0] : 'unknown';
 }
+export function relevantExample(memory, ticket) {
+  const issue = classify(ticket.text);
+  if (issue !== 'unknown') return memory.issue === issue;
+  // Unknown wording may learn from an explicitly reviewed repeat, but an
+  // unrelated retrieved label must not steer its diagnosis.
+  const normalize = (text) =>
+    text.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+  return (
+    typeof memory.observedProblem === 'string' &&
+    normalize(memory.observedProblem) === normalize(ticket.text)
+  );
+}
 export class Model {
   constructor({ live = false } = {}) {
     this.live = live;
@@ -184,6 +196,7 @@ export class Engine {
           );
         }
         reviewedExamples = matching
+          .filter((m) => relevantExample(m, ticket))
           .filter((m) =>
             this.state.memories.some(
               (current) =>
@@ -327,7 +340,11 @@ export class Engine {
         b.issue === triage.issue &&
         b.version === ticket.version,
     );
+    const recognizedIssue = classify(ticket.text);
+    const routeConflict =
+      recognizedIssue !== 'unknown' && recognizedIssue !== triage.issue;
     const deterministicPass = Boolean(
+      !routeConflict &&
       ticket.product === 'StudioCloud' &&
       authoritative &&
       Array.isArray(proposal.steps) &&
@@ -364,9 +381,13 @@ export class Engine {
     const approved = deterministicPass && review.approved === true;
     step('Reviewer', 'Enforce source contract', {
       approved,
+      recognizedIssue,
+      routedIssue: triage.issue,
       reason: approved
         ? 'Current source and all steps verified'
-        : 'Escalation required',
+        : routeConflict
+          ? 'Recognized failure family conflicts with model routing; escalate'
+          : 'Escalation required',
     });
     const decisions = trace.filter((t) => t.action === 'Decision');
     const result = {

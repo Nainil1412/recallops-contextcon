@@ -8,3 +8,9 @@ output/video/
 output/*.zip
 __pycache__/
 *.pyc
+
+.env.*
+!.env.example
+output/release-manifest.json
+
+output/final-submission/

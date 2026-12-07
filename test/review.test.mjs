@@ -241,3 +241,67 @@ test('a human can decline a reused proposal without revoking a valid shared lear
     'approved',
   );
 });
+test('an approved invoice example cannot steer webhook triage', async () => {
+  const { relevantExample } = await import('../src/engine.mjs');
+  assert.equal(
+    relevantExample(
+      { issue: 'invoice', observedProblem: 'Duplicate invoice after retry' },
+      { text: 'Callback signature rejected after upgrade' },
+    ),
+    false,
+  );
+  assert.equal(
+    relevantExample(
+      { issue: 'webhook', observedProblem: 'Webhook signature mismatch' },
+      { text: 'Callback signature rejected after upgrade' },
+    ),
+    true,
+  );
+});
+test('unknown wording receives only an exact reviewed precedent, never unrelated labels', async () => {
+  const { relevantExample } = await import('../src/engine.mjs');
+  const memory = {
+    issue: 'webhook',
+    observedProblem:
+      'Payment notifications stopped validating after middleware decodes JSON',
+  };
+  assert.equal(
+    relevantExample(memory, {
+      text: '  PAYMENT notifications stopped validating after middleware decodes JSON  ',
+    }),
+    true,
+  );
+  assert.equal(
+    relevantExample(memory, { text: 'How much does the software cost?' }),
+    false,
+  );
+  assert.equal(
+    relevantExample(memory, { text: 'Please change the invoice colour' }),
+    false,
+  );
+});
+test('a model cannot approve another issue family for a recognized webhook failure', async () => {
+  const { runbooks } = await import('../src/fixtures.mjs');
+  const invoice = runbooks.find((b) => b.id === 'KB-103');
+  const model = {
+    turn: async (role) => ({
+      value:
+        role === 'Triage'
+          ? { issue: 'invoice' }
+          : role === 'Specialist'
+            ? { source: invoice.id, steps: invoice.steps }
+            : { approved: true },
+      usage: { input_tokens: 1, output_tokens: 1, estimated: false },
+      model: 'cross-family-regression-fixture',
+    }),
+  };
+  const engine = new Engine({ state: { memories: [], runs: [] }, model });
+  const run = await engine.solve({
+    ...custom,
+    text: 'Callback signature rejected after upgrade',
+  });
+  assert.equal(run.status, 'escalated');
+  assert.equal(run.reused, null);
+  assert.equal(run.candidateId, undefined);
+  assert.match(run.trace.at(-1).detail.reason, /conflicts with model routing/);
+});
